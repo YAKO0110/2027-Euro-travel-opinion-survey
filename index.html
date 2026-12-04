@@ -583,12 +583,60 @@
     .response-card:hover {
       border-color: #2563eb;
       background: #eff6ff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.12);
+    }
+    .response-card.editing-active {
+      border: 2px solid #2563eb;
+      background: #eff6ff;
     }
     .response-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 6px;
+    }
+    .edit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: #dbeafe;
+      border: 1px solid #93c5fd;
+      padding: 2px 8px;
+      border-radius: 999px;
+      transition: all 0.15s;
+    }
+    .response-card:hover .edit-pill {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
+    .edit-mode-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+    }
+    .edit-mode-banner.active {
+      display: flex;
+    }
+    .text-input[readonly] {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      cursor: not-allowed;
     }
     .sync-badge {
       display: inline-flex;
@@ -746,15 +794,19 @@
 
     <div class="survey-grid">
       <!-- Left: Form -->
-      <div class="section-card">
+      <div class="section-card" id="surveyFormCard">
         <h2>
-          <span>✍️ 填寫／更新個人意見</span>
+          <span id="surveyFormHeading">✍️ 填寫／更新個人意見</span>
           <span id="syncStatusBadge" class="sync-badge">☁️ 雲端已連線</span>
         </h2>
+        <div id="editModeBanner" class="edit-mode-banner">
+          <span id="editModeText">✏️ 正在修改回覆</span>
+          <button type="button" class="btn btn-outline-dark" id="btnCancelEdit" style="padding:4px 10px; font-size:0.8rem;">取消修改 / 改填新團員</button>
+        </div>
         <form id="surveyForm">
           <div class="form-group">
             <label class="form-label" for="voterName">1. 填寫人姓名 <span style="color:#b91c1c">*</span></label>
-            <div class="form-hint">若輸入已填寫過的姓名，送出後將自動覆蓋更新您先前的選項</div>
+            <div class="form-hint" id="voterNameHint">若要修改已送出的意見，可直接點擊右側（手機版在下方）的個人卡片載入</div>
             <input type="text" id="voterName" class="text-input" placeholder="例如：王小明" required />
           </div>
 
@@ -1454,6 +1506,7 @@
     // 團員意見調查：Google Apps Script 雲端即時同步
     // ==========================================
     var surveyResponses = [];
+    var editingMemberName = null;
 
     var questionConfig = [
       {
@@ -1585,14 +1638,18 @@
 
       surveyResponses.forEach(function (r) {
         var card = document.createElement("div");
-        card.className = "response-card";
+        var isEditingThis = editingMemberName && normalizeOptionText(editingMemberName) === normalizeOptionText(r.name);
+        card.className = "response-card" + (isEditingThis ? " editing-active" : "");
         card.title = "點擊載入此人選項進行修改";
 
         var notePart = r.note ? '<br/>• <strong>其他說明：</strong><span style="color:#1e3a8a;">' + escapeHtml(r.note) + '</span>' : "";
         card.innerHTML =
           '<div class="response-head">' +
             '<strong>👤 ' + escapeHtml(r.name) + '</strong>' +
-            '<span style="font-size:0.78rem; color:var(--muted);">' + escapeHtml(r.updatedAt || "") + '</span>' +
+            '<div style="display:flex; align-items:center; gap:8px;">' +
+              '<span style="font-size:0.78rem; color:var(--muted);">' + escapeHtml(r.updatedAt || "") + '</span>' +
+              '<span class="edit-pill">✏️ 點擊載入修改</span>' +
+            '</div>' +
           '</div>' +
           '<div style="font-size:0.85rem; line-height:1.6;">' +
             '• <strong>米蘭加一天：</strong>' + escapeHtml(r.milanExtra) + '<br/>' +
@@ -1609,9 +1666,39 @@
       });
     }
 
+    function enterEditMode(name) {
+      editingMemberName = name;
+      var nameInput = document.getElementById("voterName");
+      nameInput.value = name;
+      nameInput.setAttribute("readonly", "readonly");
+
+      document.getElementById("surveyFormHeading").textContent = "✏️ 修改【" + name + "】的意見";
+      document.getElementById("editModeText").innerHTML = "✏️ 正在修改<strong>【" + escapeHtml(name) + "】</strong>的回覆（送出後將直接覆蓋原紀錄）";
+      document.getElementById("editModeBanner").classList.add("active");
+      document.getElementById("voterNameHint").textContent = "修改模式下已鎖定姓名以確保覆蓋原紀錄；若要改填他人請點上方「取消修改」";
+      document.getElementById("submitSurveyBtn").textContent = "💾 儲存並更新【" + name + "】的意見";
+      renderSurveyStats();
+    }
+
+    function exitEditMode(clearFields) {
+      editingMemberName = null;
+      var nameInput = document.getElementById("voterName");
+      nameInput.removeAttribute("readonly");
+      if (clearFields) {
+        document.getElementById("surveyForm").reset();
+        document.querySelectorAll(".radio-option").forEach(function (opt) {
+          opt.classList.remove("selected");
+        });
+      }
+      document.getElementById("surveyFormHeading").textContent = "✍️ 填寫／更新個人意見";
+      document.getElementById("editModeBanner").classList.remove("active");
+      document.getElementById("voterNameHint").textContent = "若要修改已送出的意見，可直接點擊右側（手機版在下方）的個人卡片載入";
+      document.getElementById("submitSurveyBtn").textContent = "☁️ 送出並同步至雲端";
+      renderSurveyStats();
+    }
+
     function loadResponseToForm(found) {
       if (!found) return;
-      document.getElementById("voterName").value = found.name || "";
       document.getElementById("voterNote").value = found.note || "";
 
       ["milanExtra", "tokyoExtra", "dateChange"].forEach(function (field) {
@@ -1621,7 +1708,14 @@
           radio.closest(".radio-option").classList.toggle("selected", match);
         });
       });
-      showToast("已載入「" + found.name + "」的紀錄，修改後按送出即可覆蓋更新");
+
+      enterEditMode(found.name || "");
+
+      var formCard = document.getElementById("surveyFormCard");
+      if (formCard && formCard.scrollIntoView) {
+        formCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      showToast("已載入「" + found.name + "」的紀錄，修改後按儲存即可更新");
     }
 
     function copySurveySummary() {
@@ -1728,6 +1822,7 @@
         note: note
       };
 
+      var wasEditing = !!editingMemberName;
       var btn = document.getElementById("submitSurveyBtn");
       btn.disabled = true;
       btn.textContent = "⏳ 正在寫入雲端試算表...";
@@ -1741,7 +1836,10 @@
         .then(function (res) { return res.json(); })
         .then(function (result) {
           if (result && result.status === "success") {
-            showToast("✅ " + name + " 的意見已成功寫入雲端！");
+            showToast(wasEditing ? "✅ 已成功更新【" + name + "】的雲端意見！" : "✅ " + name + " 的意見已成功寫入雲端！");
+            if (wasEditing) {
+              exitEditMode(true);
+            }
             fetchCloudResponses(false);
           } else {
             throw new Error((result && result.message) || "寫入失敗");
@@ -1754,8 +1852,13 @@
         })
         .finally(function () {
           btn.disabled = false;
-          btn.textContent = "☁️ 送出並同步至雲端";
+          btn.textContent = editingMemberName ? ("💾 儲存並更新【" + editingMemberName + "】的意見") : "☁️ 送出並同步至雲端";
         });
+    });
+
+    document.getElementById("btnCancelEdit").addEventListener("click", function () {
+      exitEditMode(true);
+      showToast("已取消修改模式，可填寫新團員意見");
     });
 
     document.getElementById("btnRefreshCloud").addEventListener("click", function () {
