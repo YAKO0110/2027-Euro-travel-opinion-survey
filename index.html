@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 歐洲 15 天（6人行）行程查詢與行前規劃</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --warn: #b45309;
+      --warn-light: #fffbeb;
+      --warn-border: #fde68a;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 20px 20px 0 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+    }
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .title-group .subtitle {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-solid {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+    .btn-solid:hover { background: #1d4ed8; }
+    .btn-outline-dark {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline-dark:hover { background: #f1f5f9; }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover { background: #115e59; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: #fff; }
+    .tab-btn.active {
+      color: #fff;
+      border-bottom-color: #38bdf8;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px 8px 0 0;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 22px auto 40px auto;
+      padding: 0 16px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .kpi-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: #94a3b8; color: var(--text); }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Day Cards */
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .day-header {
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      background: #fff;
+      transition: background 0.15s;
+    }
+    .day-header:hover { background: #f8fafc; }
+    .day-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .day-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      min-width: 46px;
+      text-align: center;
+    }
+    .day-date {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .day-route {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .day-tags {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .tag-charter { background: #fef3c7; color: #92400e; }
+    .tag-flight { background: #e0f2fe; color: #075985; }
+    .tag-train { background: #dcfce7; color: #166534; }
+    .tag-ferry { background: #f3e8ff; color: #6b21a8; }
+
+    .day-body {
+      padding: 0 18px 18px 18px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+    .day-card.open .day-body { display: block; }
+    .chevron {
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: transform 0.2s;
+    }
+    .day-card.open .chevron { transform: rotate(180deg); }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 14px 0;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+    }
+    .meta-item strong { color: var(--primary); }
+
+    /* Timeline */
+    .timeline {
+      margin: 12px 0 0 8px;
+      padding: 0;
+      list-style: none;
+      border-left: 2px solid var(--primary-border);
+    }
+    .timeline li {
+      position: relative;
+      padding: 0 0 12px 18px;
+      font-size: 0.92rem;
+    }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #2563eb;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #2563eb;
+    }
+    .time-pill {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin-right: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .callout {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      background: var(--warn-light);
+      border: 1px solid var(--warn-border);
+      color: #78350f;
+    }
+    .callout-info {
+      background: var(--accent-light);
+      border-color: #99f6e4;
+      color: #115e59;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .section-card h2 {
+      margin: 0 0 14px 0;
+      font-size: 1.12rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Checklist */
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      transition: background 0.15s;
+    }
+    .todo-item:hover { background: #f8fafc; }
+    .todo-item.done {
+      background: #f8fafc;
+      opacity: 0.72;
+    }
+    .todo-item.done .todo-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .todo-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      cursor: pointer;
+      accent-color: var(--accent);
+    }
+    .todo-when {
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+    .todo-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .todo-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    /* Quote Template Box */
+    .quote-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      line-height: 1.55;
+    }
+
+    /* Survey Styles */
+    .survey-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+    }
+    @media (max-width: 860px) {
+      .survey-grid { grid-template-columns: 1fr; }
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .form-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .text-input, .textarea-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .text-input:focus, .textarea-input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .radio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.15s;
+    }
+    .radio-option:hover { background: #f8fafc; border-color: #94a3b8; }
+    .radio-option input { accent-color: var(--primary); width: 16px; height: 16px; }
+    .radio-option.selected {
+      background: var(--primary-light);
+      border-color: #2563eb;
+      font-weight: 600;
+    }
+
+    /* Stat Bars */
+    .stat-block { margin-bottom: 18px; }
+    .stat-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .bar-row { margin-bottom: 8px; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      margin-bottom: 3px;
+    }
+    .bar-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: #2563eb;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .voter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .voter-pill {
+      font-size: 0.74rem;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 1px 7px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+    }
+    .response-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .response-card:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .response-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .sync-badge.loading { background: #fef3c7; color: #92400e; }
+    .sync-badge.error { background: #fee2e2; color: #991b1b; }
+
+    /* Footer */
+    footer {
+      max-width: 1120px;
+      margin: 0 auto 48px auto;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .share-url-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      flex-wrap: wrap;
+    }
+    .share-url-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--primary);
+      word-break: break-all;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Print Styles */
+    @media print {
+      header { position: static; background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .header-actions, .tabs, .filter-bar, .no-print, footer { display: none !important; }
+      .tab-panel { display: block !important; page-break-after: always; }
+      .day-body { display: block !important; }
+      .day-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="title-group">
+        <h1>🇪🇺 2027 歐洲 15 天：東京・哥本哈根・南義・馬爾他・米蘭</h1>
+        <div class="subtitle">2027/6/10 (四) – 6/24 (四) ｜ 6 位成人 ｜ 長榮・北歐航空 ｜ 雲端即時協作版</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn" id="btnCopyShareUrlTop">🔗 複製分享網址</button>
+        <button type="button" class="btn" id="btnExpandAll">展開全部天數</button>
+        <button type="button" class="btn" id="btnCollapseAll">全部收合</button>
+        <button type="button" class="btn btn-solid" id="btnPrint">🖨️ 列印 / 匯出 PDF</button>
+      </div>
+    </div>
+
+    <div class="tabs" id="mainTabs">
+      <button type="button" class="tab-btn active" data-tab="itinerary">📅 每日詳細行程 (15天)</button>
+      <button type="button" class="tab-btn" data-tab="survey">📊 團員意見調查 (<span id="surveyCountTab">0</span>/6)</button>
+      <button type="button" class="tab-btn" data-tab="checklist">✅ 行前待辦與預訂檢核 (<span id="todoProgressTab">0%</span>)</button>
+      <button type="button" class="tab-btn" data-tab="charter">🚐 包車詢價與機票摘要</button>
+      <button type="button" class="tab-btn" data-tab="hotels">🏨 住宿一覽與行李策略</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- KPI Strip -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">出發與返抵日期</div>
+      <div class="kpi-value">6/10 (四) – 6/24 (四)</div>
+      <div class="kpi-sub">共 15 天（13 晚住宿＋1 晚機上）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">同行人數與包車規格</div>
+      <div class="kpi-value">6 位成人</div>
+      <div class="kpi-sub">8–9 人座長軸廂型車＋6 件大行李</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">機票暫估總額（6人）</div>
+      <div class="kpi-value">TWD 732,216</div>
+      <div class="kpi-sub">主機票 673,404 ＋ CPH→BRI 暫估 58,812</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">行李統一上限標準</div>
+      <div class="kpi-value">1 件 20–23kg 箱</div>
+      <div class="kpi-sub">配合 3 段歐洲廉航與石板路移動</div>
+    </div>
+  </div>
+
+  <!-- TAB 1: ITINERARY -->
+  <section id="tab-itinerary" class="tab-panel active">
+    <div class="filter-bar">
+      <div class="search-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋城市、航班、包車、藍洞、龐貝、退稅、餐廳..." />
+        <button type="button" class="btn btn-outline-dark" id="btnResetFilters">清除篩選</button>
+      </div>
+      <div class="chip-group" id="filterChips">
+        <button type="button" class="chip active" data-filter="all">全部 15 天</button>
+        <button type="button" class="chip" data-filter="phase1">階段一：東京・哥本哈根 (D1–D3)</button>
+        <button type="button" class="chip" data-filter="phase2">階段二：普利亞・馬泰拉 (D4–D6)</button>
+        <button type="button" class="chip" data-filter="phase3">階段三：馬爾他跳島 (D7–D8)</button>
+        <button type="button" class="chip" data-filter="phase4">階段四：拿坡里・阿瑪菲 (D9–D12)</button>
+        <button type="button" class="chip" data-filter="phase5">階段五：米蘭・返程 (D13–D15)</button>
+        <button type="button" class="chip" data-filter="charter">🚐 含包車日</button>
+        <button type="button" class="chip" data-filter="flight">✈️ 含搭機日</button>
+      </div>
+    </div>
+
+    <div id="itineraryList"></div>
+  </section>
+
+  <!-- TAB 2: SURVEY (CLOUD SYNCED) -->
+  <section id="tab-survey" class="tab-panel">
+    <div class="callout" style="margin-top:0; margin-bottom:16px;">
+      <strong>💡 排程與機票價格原則提醒：</strong> 原則上 <strong>東京出發（D2）與米蘭回程（D14）請避開星期六／日</strong>，週末商務艙與跨洲航段票價會明顯較貴。目前原規劃為 <strong>6/11 (五) 東京出發、6/23 (三) 米蘭回程</strong>，已避開週末高價時段。
+    </div>
+
+    <div class="survey-grid">
+      <!-- Left: Form -->
+      <div class="section-card">
+        <h2>
+          <span>✍️ 填寫／更新個人意見</span>
+          <span id="syncStatusBadge" class="sync-badge">☁️ 雲端已連線</span>
+        </h2>
+        <form id="surveyForm">
+          <div class="form-group">
+            <label class="form-label" for="voterName">1. 填寫人姓名 <span style="color:#b91c1c">*</span></label>
+            <div class="form-hint">若輸入已填寫過的姓名，送出後將自動覆蓋更新您先前的選項</div>
+            <input type="text" id="voterName" class="text-input" placeholder="例如：王小明" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">2. 需要「米蘭」再增加一天旅遊嗎？</label>
+            <div class="form-hint">目前米蘭排 D12 晚抵達、D13 全日市區、D14 一早離開（增加一天可排科莫湖或悠閒購物）</div>
+            <div class="radio-stack" data-name="milanExtra">
+              <label class="radio-option"><input type="radio" name="milanExtra" value="不需要，維持目前米蘭 1.5 天即可" required /> 不需要，維持目前米蘭 1.5 天即可</label>
+              <label class="radio-option"><input type="radio" name="milanExtra" value="需要，米蘭再增加 1 天（可排科莫湖／購物）" /> 需要，米蘭再增加 1 天（可排科莫湖／購物）</label>
+              <label class="radio-option"><input type="radio" name="milanExtra" value="都可以，配合多數人決定" /> 都可以，配合多數人決定</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">3. 需要在「回程時停留東京一天」嗎？</label>
+            <div class="form-hint">目前 D15 為 07:55 抵羽田 → 12:40 飛松山（轉機 4h45m 不入境）</div>
+            <div class="radio-stack" data-name="tokyoExtra">
+              <label class="radio-option"><input type="radio" name="tokyoExtra" value="不需要，直接轉機回台北即可" required /> 不需要，直接轉機回台北即可</label>
+              <label class="radio-option"><input type="radio" name="tokyoExtra" value="需要，回程入境東京多停 1 天採買美食" /> 需要，回程入境東京多停 1 天採買美食</label>
+              <label class="radio-option"><input type="radio" name="tokyoExtra" value="都可以，視機票改票與住宿費用而定" /> 都可以，視機票改票與住宿費用而定</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">4. 整體出發／回程時間需要異動嗎？</label>
+            <div class="form-hint">原則上東京出發與米蘭回程皆避開星期六／日</div>
+            <div class="radio-stack" data-name="dateChange">
+              <label class="radio-option"><input type="radio" name="dateChange" value="維持原訂 6/10 (四) – 6/24 (四) 不用異動" required /> 維持原訂 6/10 (四) – 6/24 (四) 不用異動</label>
+              <label class="radio-option"><input type="radio" name="dateChange" value="需要微調日期（請於下方說明偏好區間）" /> 需要微調日期（請於下方說明偏好區間）</label>
+              <label class="radio-option"><input type="radio" name="dateChange" value="配合增減米蘭或東京天數順延／提前" /> 配合增減米蘭或東京天數順延／提前</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="voterNote">5. 其他意見說明（選填）</label>
+            <textarea id="voterNote" class="textarea-input" rows="3" placeholder="例如：希望調整的具體日期、特定想吃的餐廳、體力或行李考量..."></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" id="submitSurveyBtn" class="btn btn-solid" style="padding:10px 20px; font-size:0.95rem;">☁️ 送出並同步至雲端</button>
+            <button type="button" class="btn btn-outline-dark" id="btnRefreshCloud">🔄 重新整理雲端統計</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: Live Stats -->
+      <div>
+        <div class="section-card">
+          <h2>
+            <span>📈 即時雲端統計結果（已回覆 <span id="totalVoters">0</span> / 6 人）</span>
+            <button type="button" class="btn btn-accent" id="btnCopySurvey">📋 複製統計貼給群組</button>
+          </h2>
+          <div id="surveySummaryBanner" class="callout callout-info" style="margin-top:0; margin-bottom:16px;">
+            正在從 Google 試算表載入最新統計資料...
+          </div>
+          <div id="surveyStatsContainer"></div>
+        </div>
+
+        <div class="section-card">
+          <h2><span>👥 團員個別回覆明細（點擊卡片可載入修改）</span></h2>
+          <div id="individualResponses"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CHECKLIST -->
+  <section id="tab-checklist" class="tab-panel">
+    <div class="section-card">
+      <h2>
+        <span>✅ 行前待辦與預訂時程檢核表</span>
+        <span style="font-size:0.85rem; color:var(--muted);">勾選狀態自動儲存於此裝置瀏覽器</span>
+      </h2>
+      <div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;" class="no-print">
+        <input type="text" id="newTodoText" class="search-input" placeholder="➕ 新增自訂待辦項目（例如：確認旅平險、預約餐廳）..." />
+        <button type="button" class="btn btn-solid" id="btnAddTodo">新增項目</button>
+      </div>
+      <div id="checklistContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: CHARTER & FLIGHTS -->
+  <section id="tab-charter" class="tab-panel">
+    <div class="section-card">
+      <h2>
+        <span>🚐 給包車車行的完整詢價規格模板（D5、D6、D7、D8、D10、D12）</span>
+        <button type="button" class="btn btn-accent" id="btnCopyCharter">📋 一鍵複製完整詢價單</button>
+      </h2>
+      <p style="font-size:0.88rem; color:var(--muted); margin-top:0;">已整合 6 人＋6 件大行李規格，以及建議加訂的 D7 機場接送、D8 馬爾他包車、D10 龐貝行李隨車方案，可直接貼給包車平台比價：</p>
+      <div class="quote-box" id="charterTemplateText">【2027年6月 歐洲6人包車詢價需求】
+1. 人數與行李：6 位成人 ＋ 6 件 24–26 吋託運行李箱 ＋ 6 件隨身背包。
+2. 車型需求：8–9 人座長軸商務廂型車（如 Mercedes-Benz Vito Extra Long 或 Sprinter），需確保 6 人滿座時後車廂可完整容納 6 件大行李箱。
+
+【南義普利亞大區（Apulia / Matera）】
+• D5（2027/6/14 週一）：10:30 馬泰拉（Matera）指定上車點接送至 莫諾波利（Monopoli）住宿點（單程接送，含 6 件大行李）。
+• D6（2027/6/15 週二）：08:30–19:30（11 小時）莫諾波利出發 → Polignano a Mare → Alberobello → Ostuni → 返回莫諾波利（輕裝無行李）。
+• D7（2027/6/16 週三）：10:30 莫諾波利（Monopoli）住宿點接送至 巴里機場（BRI）（單程接送，含 6 件大行李）。
+
+【馬爾他（Malta）】
+• D8（2027/6/17 週四）：08:30–17:00（8.5 小時）瓦萊塔（Valletta）城門口出發 → Blue Grotto 藍洞 → Dingli Cliffs 丁利懸崖 → Rabat & Mdina 姆迪納古城 → 返回瓦萊塔（輕裝無行李）。
+
+【拿坡里與阿瑪菲海岸（Campania）】
+• D10（2027/6/19 週六）：08:30–14:45（約 6 小時）拿坡里市區飯店出發（含 6 件大行李，參觀期間司機需隨車看管行李）→ 龐貝古城（Pompeii 停車場等候約 3.5 小時）→ 蘇連多（Sorrento）老城飯店下車。
+• D12（2027/6/21 週一）：07:30–16:00（8.5 小時）蘇連多飯店出發（含 6 件大行李，參觀期間司機需隨車看管行李）→ Positano → Amalfi → 15:45 前送達拿坡里中央車站（Napoli Centrale）。
+
+請分別提供以上各段（含司機、油資、過路費、停車費、稅金）的含稅總報價，以及超時費計算標準，謝謝！</div>
+    </div>
+
+    <div class="section-card">
+      <h2><span>✈️ 機票與跨城長途交通總表</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>天數 / 日期</th>
+              <th>航段 / 路線</th>
+              <th>班次與時間</th>
+              <th>艙等 / 費用 / 行李備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>D1</strong> · 6/10 (四)</td>
+              <td>台北松山 TSA → 東京羽田 HND</td>
+              <td>長榮 BR192 · 07:20 → 11:30 (3h10m)</td>
+              <td>商務艙 D (787-10)；四段合訂票 2×32kg</td>
+            </tr>
+            <tr>
+              <td><strong>D2</strong> · 6/11 (五)</td>
+              <td>東京羽田 HND → 哥本哈根 CPH</td>
+              <td>北歐航空 SK984 · 11:05 → 17:30 (13h25m)</td>
+              <td>商務艙 Z (A359)；需於 HND 重新託運</td>
+            </tr>
+            <tr>
+              <td><strong>D3</strong> · 6/12 (六)</td>
+              <td>哥本哈根 CPH → 巴里 BRI</td>
+              <td>SK2517 等直飛約 2h35m（<strong>待重訂 6/12</strong>）</td>
+              <td>原報價 9,802/人（6人約 58,812），1×23kg</td>
+            </tr>
+            <tr>
+              <td><strong>D7</strong> · 6/16 (三)</td>
+              <td>巴里 BRI → 馬爾他 MLA</td>
+              <td>瑞安航空直飛約 1h20m（建議選午後班次）</td>
+              <td>另購廉航，<strong>務必加購 6 人 20–23kg 託運</strong></td>
+            </tr>
+            <tr>
+              <td><strong>D9</strong> · 6/18 (五)</td>
+              <td>馬爾他 MLA → 拿坡里 NAP</td>
+              <td>瑞安或易捷直飛約 1h20m</td>
+              <td>另購廉航，<strong>務必加購 6 人 20–23kg 託運</strong></td>
+            </tr>
+            <tr>
+              <td><strong>D12</strong> · 6/21 (一)</td>
+              <td>拿坡里中央車站 → 米蘭中央車站</td>
+              <td>義大利高鐵約 4h35m（選 17:30 後班次）</td>
+              <td>建議買<strong>可改期（Flex）</strong>票種防海岸塞車</td>
+            </tr>
+            <tr>
+              <td><strong>D14</strong> · 6/23 (三)</td>
+              <td>米蘭 MXP → 哥本哈根 CPH → 東京 HND</td>
+              <td>09:20 → 11:25 (轉機1h20m) → 12:45 起飛</td>
+              <td>行李直掛東京；<strong>VAT 退稅務必在 MXP 辦理</strong></td>
+            </tr>
+            <tr>
+              <td><strong>D15</strong> · 6/24 (四)</td>
+              <td>東京羽田 HND → 台北松山 TSA</td>
+              <td>07:55 抵 HND → 長榮 BR191 12:40 → 15:05</td>
+              <td>轉機 4h45m，商務艙 D (787-10)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: HOTELS & LUGGAGE -->
+  <section id="tab-hotels" class="tab-panel">
+    <div class="section-card">
+      <h2><span>🏨 13 晚住宿一覽與訂房優先順序</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>入住 → 退房</th>
+              <th>晚數</th>
+              <th>城市 / 區域</th>
+              <th>住宿選址建議</th>
+              <th>搶訂優先度與注意事項</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>6/10 → 6/11</td>
+              <td>1 晚</td>
+              <td>東京</td>
+              <td>品川、濱松町或羽田周邊</td>
+              <td>方便隔日 11:05 羽田起飛（需 08:30 前抵機場重新託運）</td>
+            </tr>
+            <tr>
+              <td>6/11 → 6/12</td>
+              <td>1 晚</td>
+              <td>哥本哈根</td>
+              <td>中央車站或 Vesterbro 一帶</td>
+              <td>機場地鐵 15 分鐘直達，方便隔日退房寄放行李</td>
+            </tr>
+            <tr>
+              <td>6/12 → 6/13</td>
+              <td>1 晚</td>
+              <td>巴里</td>
+              <td>巴里中央車站附近</td>
+              <td>方便隔日轉乘巴士或 FAL 火車；可順便確認行李寄存處</td>
+            </tr>
+            <tr style="background:#fffbeb;">
+              <td>6/13 → 6/14</td>
+              <td>1 晚</td>
+              <td><strong>馬泰拉</strong></td>
+              <td>Sassi 洞穴飯店</td>
+              <td><strong>🔥 最優先搶訂</strong>：洞穴房型極少，6 人需 3 間，選靠近車道邊減少扛行李</td>
+            </tr>
+            <tr>
+              <td>6/14 → 6/16</td>
+              <td>2 晚</td>
+              <td>莫諾波利</td>
+              <td>老城區或港口附近公寓</td>
+              <td>連住 2 晚，建議訂 2–3 房型度假公寓或精品旅館</td>
+            </tr>
+            <tr style="background:#fffbeb;">
+              <td>6/16 → 6/18</td>
+              <td>2 晚</td>
+              <td><strong>瓦萊塔</strong></td>
+              <td>瓦萊塔老城區</td>
+              <td><strong>🔥 最優先搶訂</strong>：老建築多無電梯，預訂前務必確認有電梯或低樓層</td>
+            </tr>
+            <tr>
+              <td>6/18 → 6/19</td>
+              <td>1 晚</td>
+              <td>拿坡里</td>
+              <td>中央車站周邊（交通便）或 Chiaia（舒適）</td>
+              <td>週五晚間抵達，選可免費取消方案</td>
+            </tr>
+            <tr style="background:#fffbeb;">
+              <td>6/19 → 6/21</td>
+              <td>2 晚</td>
+              <td><strong>蘇連多</strong></td>
+              <td>老城中心、靠近車站或碼頭電梯</td>
+              <td><strong>🔥 最優先搶訂</strong>：6 月阿瑪菲旺季房價漲幅大，提早鎖定 3 間房</td>
+            </tr>
+            <tr>
+              <td>6/21 → 6/23</td>
+              <td>2 晚</td>
+              <td>米蘭</td>
+              <td>中央車站或 Cadorna 站周邊</td>
+              <td>方便 D14 清晨搭 Malpensa Express 機場快線（06:00 前抵機場）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2><span>🧳 6 人團體行李與退稅實戰指南</span></h2>
+      <ul style="margin:0; padding-left:20px; font-size:0.92rem; line-height:1.75;">
+        <li><strong>統一箱型規格</strong>：雖然長榮與北歐航空商務艙有 2×32kg 額度，但中間包含 3 段歐洲短程/廉航（D3、D7、D9）及石板階梯，6 人務必統一攜帶 <strong>「1 個 24–26 吋行李箱（裝滿不超過 20kg）＋ 1 個隨身背包」</strong>。</li>
+        <li><strong>D4 馬泰拉輕裝方案（選用）</strong>：若不想推大箱進馬泰拉石階，可於 D4 早上將 6 件大行李寄放在 <strong>巴里中央車站 KiPoint</strong>，每人背 1 晚過夜包搭巴士進馬泰拉；D5 包車時先回巴里取行李再往莫諾波利（僅多繞約 15 分鐘）。</li>
+        <li><strong>D14 回程 VAT 退稅關鍵</strong>：米蘭（MXP）回程行李直掛東京羽田，哥本哈根僅轉機 80 分鐘且不領行李，因此 <strong>所有手提與託運退稅單都必須在米蘭 MXP 第 1 航廈海關蓋章辦理</strong>，建議最晚 <strong>06:00 前抵達 MXP 機場</strong>。</li>
+        <li><strong>必備電力與證件小物</strong>：馬爾他使用<strong>英式三孔矩形插座</strong>（與義大利雙圓孔不同），每人需多帶一顆英規轉接頭；護照效期須超過 <strong>2027/9/24</strong> 且內頁載有身分證字號。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="no-print">
+  <div>2027 歐洲 15 天（6 人行）雲端協作手冊 ｜ GitHub Pages 首頁版（<code>index.html</code>）</div>
+  <div class="share-url-box">
+    <span style="font-weight:600; color:var(--text);">分享連結：</span>
+    <span class="share-url-text" id="publicShareUrl">https://yako0110.github.io/2027-Euro-travel-plan-survey/</span>
+    <button type="button" class="btn btn-outline-dark" id="btnCopyShareUrlFooter" style="padding:4px 10px; font-size:0.8rem;">📋 複製網址</button>
+  </div>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  (function () {
+    "use strict";
+
+    // ==========================================
+    // 公開分享網址與 Google Apps Script 雲端同步設定
+    // ==========================================
+    var PUBLIC_SITE_URL = "https://yako0110.github.io/2027-Euro-travel-plan-survey/";
+    var GAS_API_URL = "https://script.google.com/macros/s/AKfycbyELNR6qOU1OB9b443ef-6HzyClycvFphtukitLdz3Yr0bnskgDSXEIf32JpqpIb3Y/exec";
+
+    // ==========================================
+    // 15 天完整行程資料
+    // ==========================================
+    var itineraryData = [
+      {
+        day: "D1", date: "6/10 (四)", phase: "phase1",
+        route: "台北松山機場 TSA → 東京羽田機場 HND",
+        transport: "✈️ 飛機（長榮 BR192）", transportType: "flight",
+        hotel: "東京（品川、濱松町或羽田周邊，第 1/1 晚）",
+        timeline: [
+          { time: "07:20 – 11:30", text: "搭乘長榮航空 BR192（商務艙 D，波音 787-10，飛行 3h10m）飛抵東京羽田。" },
+          { time: "12:30", text: "入境日本並領取全部託運行李（隔日 11:05 起飛需重新辦理託運）。" },
+          { time: "下午 – 晚上", text: "入住品川或濱松町周邊飯店，安排東京市區輕鬆半日遊與晚餐。" }
+        ],
+        note: "行前檢查：護照效期需至 2027/9/24 後且載有身分證字號；出發前 1 個月確認歐盟 ETIAS 規定。"
+      },
+      {
+        day: "D2", date: "6/11 (五)", phase: "phase1",
+        route: "東京羽田 HND → 哥本哈根 CPH",
+        transport: "✈️ 飛機（北歐航空 SK984）", transportType: "flight",
+        hotel: "哥本哈根（中央車站或 Vesterbro 一帶，第 1/1 晚）",
+        timeline: [
+          { time: "08:30", text: "抵達羽田機場第 3 航廈辦理北歐航空登機與行李託運。" },
+          { time: "11:05 – 17:30", text: "搭乘北歐航空 SK984（商務艙 Z，空中巴士 A359，飛行 13h25m）直飛丹麥哥本哈根。" },
+          { time: "18:30", text: "搭乘機場地鐵（約 15 分鐘）直達市區飯店入住，晚間可於新港或市區晚餐調整時差。" }
+        ],
+        note: "丹麥使用丹麥克朗（DKK），幾乎所有餐廳與交通皆支援感應式信用卡，無須大量換匯。"
+      },
+      {
+        day: "D3", date: "6/12 (六)", phase: "phase1",
+        route: "哥本哈根 CPH → 南義巴里 BRI",
+        transport: "✈️ 飛機（直飛約 2h35m）", transportType: "flight",
+        hotel: "巴里（中央車站附近，第 1/1 晚）",
+        timeline: [
+          { time: "上午", text: "退房後將行李寄放於飯店，於哥本哈根市區短暫觀光（結束時間依下午航班調整）。" },
+          { time: "下午", text: "搭機直飛南義普利亞大區首府巴里（6/12 班次與票價待確認重訂）。" },
+          { time: "傍晚", text: "抵達巴里後直接入住中央車站周邊飯店，準備隔日南下馬泰拉。" }
+        ],
+        note: "待辦重點：需優先確認並重訂 6/12 哥本哈根 → 巴里機票（原報價為 9/18，每人 TWD 9,802）。"
+      },
+      {
+        day: "D4", date: "6/13 (日)", phase: "phase2",
+        route: "巴里 → 馬泰拉 Matera（世界遺產洞穴城）",
+        transport: "🚌 巴士 / FAL 區域火車", transportType: "train",
+        hotel: "馬泰拉洞穴飯店（Sassi 區，第 1/1 晚）",
+        timeline: [
+          { time: "上午", text: "從巴里搭乘巴士（Flixbus / Marozzi，約 1h15m–1h40m）或 FAL 區域火車前往馬泰拉。" },
+          { time: "中午 – 16:00", text: "抵達馬泰拉洞穴飯店寄放或入住（6 月白天炎熱，建議午後先於室內午餐休息）。" },
+          { time: "17:00 – 20:30", text: "避開烈日步行探索 Sassi 洞穴古城，黃昏時分於觀景台欣賞絕美山城點燈夜景。" }
+        ],
+        note: "週日巴士與區域火車班次較少需先確認時刻表；若不想推大行李走石階，可將大箱寄放巴里車站僅背過夜包前往。"
+      },
+      {
+        day: "D5", date: "6/14 (一)", phase: "phase2",
+        route: "馬泰拉 → 莫諾波利 Monopoli",
+        transport: "🚐 私人包車（8–9 人座長軸小巴）", transportType: "charter",
+        hotel: "莫諾波利（老城區或港口公寓，第 1/2 晚）",
+        timeline: [
+          { time: "10:00 – 10:30", text: "馬泰拉洞穴飯店退房，於 Sassi 外圍車道邊集合上車（含 6 件大行李，不繞回巴里）。" },
+          { time: "10:30 – 12:00", text: "包車直達海濱漁村莫諾波利（車程約 1–1.5 小時）。" },
+          { time: "12:30 – 14:30", text: "港口邊享用新鮮生食海鮮拼盤（Crudo di mare）與義式午餐，午後避暑休息。" },
+          { time: "17:00 – 20:00", text: "沿古老城牆步道（Lungomare Santa Maria）漫步至古老港口與大教堂，享受海邊晚餐。" }
+        ],
+        note: "連住 2 晚免搬行李，輕鬆享受亞得里亞海小鎮步調。"
+      },
+      {
+        day: "D6", date: "6/15 (二)", phase: "phase2",
+        route: "莫諾波利 → 波利尼亞諾 → 阿爾貝羅貝洛 → 奧斯圖尼",
+        transport: "🚐 全天私人包車（11 小時）", transportType: "charter",
+        hotel: "莫諾波利（第 2/2 晚）",
+        timeline: [
+          { time: "08:30 – 11:30", text: "【第一站】懸崖小鎮 Polignano a Mare：順光拍攝 Lama Monachile 懸崖海灣與品嚐招牌檸檬酒咖啡。" },
+          { time: "12:15 – 16:30", text: "【第二站】世界遺產蘑菇村 Alberobello：於冷氣石屋餐廳午餐後，深度漫步 Rione Monti 與 Aia Piccola。" },
+          { time: "17:15 – 19:00", text: "【第三站】白色山城 Ostuni（視體力自由決定）：俯瞰百年橄欖樹海與亞得里亞海夕陽。" },
+          { time: "19:00 – 19:45", text: "包車返回莫諾波利住宿點。" }
+        ],
+        note: "全天輕裝不帶行李，6 人平攤包車費性價比極高。"
+      },
+      {
+        day: "D7", date: "6/16 (三)", phase: "phase3",
+        route: "莫諾波利 → 巴里機場 BRI → 馬爾他瓦萊塔 Valletta",
+        transport: "🚐 建議包車接機 ＋ ✈️ 瑞安航空直飛", transportType: "flight",
+        hotel: "瓦萊塔老城（第 1/2 晚）",
+        timeline: [
+          { time: "10:30 – 11:15", text: "莫諾波利退房，搭預約包車直達巴里機場（約 45 分鐘；若搭火車轉機場線約需 1.5 小時）。" },
+          { time: "13:30 – 14:50", text: "搭乘瑞安航空直飛馬爾他 MLA（約 1h20m，建議選午後班次避開 06:30 早班）。" },
+          { time: "16:00", text: "搭機場接送至瓦萊塔城門口辦理入住（連住 2 晚）。" },
+          { time: "17:00 – 19:30", text: "散步舊薄荷街、聖保羅街斜坡，至上巴拉卡花園俯瞰大港夕陽與晚餐。" }
+        ],
+        note: "廉航務必提前完成線上 Check-in 並加購 6 人託運行李（20–23kg 內）；馬爾他使用英式三孔插座。"
+      },
+      {
+        day: "D8", date: "6/17 (四)", phase: "phase3",
+        route: "瓦萊塔 → 藍洞 Blue Grotto → 丁利懸崖 → 姆迪納 Mdina",
+        transport: "🚐 建議包車一日遊（8.5 小時）", transportType: "charter",
+        hotel: "瓦萊塔老城（第 2/2 晚）",
+        timeline: [
+          { time: "08:30 – 10:30", text: "瓦萊塔城門口出發前往南岸藍洞，搶在 10:00 前陽光直射洞口時搭乘傳統彩色小漁船巡遊。" },
+          { time: "10:45 – 11:15", text: "沿西南海岸公路停留馬爾他最高點「丁利懸崖（Dingli Cliffs）」欣賞斷崖海景。" },
+          { time: "11:30 – 16:30", text: "於拉巴特享用午餐後，深入參觀中世紀寧靜之城「姆迪納古城」與聖保羅主教座堂。" },
+          { time: "16:30 – 17:00", text: "包車返回瓦萊塔（若想參觀聖若望副主教座堂，建議 15:30 提早返程以趕上 16:15 最後入場）。" }
+        ],
+        note: "藍洞與姆迪納之間無直達公車，6 人包車一日遊可省下超過 3 小時轉車與等車時間；若藍洞因海象停航，可改訪哈扎爾·吉姆巨石神廟。"
+      },
+      {
+        day: "D9", date: "6/18 (五)", phase: "phase4",
+        route: "馬爾他 MLA → 拿坡里 Napoli",
+        transport: "✈️ 瑞安或易捷航空直飛（約 1h20m）", transportType: "flight",
+        hotel: "拿坡里（中央車站或 Chiaia / Santa Lucia，第 1/1 晚）",
+        timeline: [
+          { time: "上午 / 午後", text: "退房前往馬爾他機場，搭機直飛南義拿坡里（確認 6/18 實際航班時間）。" },
+          { time: "傍晚 – 晚上", text: "入住拿坡里飯店後於市區漫步，晚餐朝聖百年披薩老店（週五晚間人潮多，建議提早排隊或訂位）。" }
+        ],
+        note: "此段同樣為歐洲廉航，請確認 6 人託運行李額度已加購。"
+      },
+      {
+        day: "D10", date: "6/19 (六)", phase: "phase4",
+        route: "拿坡里 → 龐貝古城 Pompeii → 蘇連多 Sorrento",
+        transport: "🚐 建議包車含行李隨車（或維蘇威地方鐵道）", transportType: "charter",
+        hotel: "蘇連多（老城中心，第 1/2 晚）",
+        timeline: [
+          { time: "08:15 – 09:05", text: "拿坡里退房，6 件大行李全數上包車前往龐貝古城（參觀期間司機隨車看管行李）。" },
+          { time: "09:05 – 12:30", text: "09:00 開門即進場參觀龐貝古城（市民廣場、大劇場、浴場、悲劇詩人之家），避開正午酷暑與郵輪團。" },
+          { time: "12:30 – 14:45", text: "龐貝現代城區冷氣餐廳午餐後，包車沿海岸山路前往度假勝地蘇連多。" },
+          { time: "15:00 – 20:00", text: "辦理入住（連住 2 晚），漫步塔索廣場、檸檬小巷與 Villa Comunale 懸崖公園看夕陽。" }
+        ],
+        note: "週六龐貝人潮多且 6 月無遮蔽炎熱，務必攜帶遮陽帽、防曬與充足飲用水。"
+      },
+      {
+        day: "D11", date: "6/20 (日)", phase: "phase4",
+        route: "蘇連多 ⇄ 卡布里島 Capri 一日跳島",
+        transport: "⛴️ 蘇連多碼頭高速快艇往返", transportType: "ferry",
+        hotel: "蘇連多（第 2/2 晚）",
+        timeline: [
+          { time: "07:50 – 08:15", text: "搭乘首班高速快艇前往卡布里島大港（Marina Grande，務必提前網購往返船票）。" },
+          { time: "08:20 – 10:30", text: "下船後立即轉乘 Motoscafisti 接駁船搶進「卡布里藍洞（Grotta Azzurra）」。" },
+          { time: "10:45 – 14:30", text: "前往安那卡布里搭單人高空吊椅纜車登「索拉羅山（Monte Solaro）」俯瞰 360 度海景並享用午餐。" },
+          { time: "14:30 – 17:15", text: "逛卡布里鎮名品街與奧古斯都花園拍攝「情人石」，搭登山纜車下山至碼頭。" },
+          { time: "17:45 – 18:10", text: "搭預訂快艇返回蘇連多，晚餐後整理行李（隔日需 07:30 早出發）。" }
+        ],
+        note: "週日人潮眾多，務必搭第一班船；若藍洞因風浪關閉，改直接上安那卡布里遊覽。"
+      },
+      {
+        day: "D12", date: "6/21 (一)", phase: "phase4",
+        route: "蘇連多 → 波西塔諾 → 阿瑪菲 → 拿坡里車站 → 米蘭",
+        transport: "🚐 私人包車（含行李）＋ 🚄 義大利高鐵", transportType: "charter",
+        hotel: "米蘭（中央車站或 Cadorna 周邊，第 1/2 晚）",
+        timeline: [
+          { time: "07:30 – 10:15", text: "準時從蘇連多出發（搶在遊覽車潮前通過海岸公路），停靠觀景台並漫步「波西塔諾（Positano）」。" },
+          { time: "11:00 – 14:00", text: "遊覽「阿瑪菲（Amalfi）」主教堂與天堂迴廊，並於海濱餐廳享用海鮮午餐。" },
+          { time: "14:00 – 15:45", text: "改走山路（Valico di Chiunzi）避開海岸回頭路塞車，直送拿坡里中央車站。" },
+          { time: "17:40 – 22:15", text: "搭乘義大利高鐵北上米蘭（車程約 4h35m，建議訂 17:30 後且可改期之車票）。" }
+        ],
+        note: "6 月週一海岸公路極易塞車，務必 07:30 前出發，並購買可改期（Flex）高鐵票保留緩衝。"
+      },
+      {
+        day: "D13", date: "6/22 (二)", phase: "phase5",
+        route: "米蘭市區全日觀光",
+        transport: "🚇 市區捷運 / 步行", transportType: "train",
+        hotel: "米蘭（中央車站或 Cadorna 周邊，第 2/2 晚）",
+        timeline: [
+          { time: "上午", text: "預約參觀達文西真跡《最後的晚餐》（務必提前搶訂 6 人同一場次，週一休館）。" },
+          { time: "下午", text: "步行遊覽斯福爾扎城堡、米蘭大教堂（可登頂看尖塔）與艾曼紐二世迴廊精品街。" },
+          { time: "傍晚", text: "前往運河區（Navigli）散步與晚餐（用餐勿太晚，隔天 09:20 班機需清晨出發）。" }
+        ],
+        note: "本趟已移除科莫湖以確保節奏從容（可於「團員意見調查」表決是否加停米蘭一天）。"
+      },
+      {
+        day: "D14", date: "6/23 (三)", phase: "phase5",
+        route: "米蘭馬爾彭薩機場 MXP → 哥本哈根機場 CPH（夜宿機上）",
+        transport: "🚄 機場快線 ＋ ✈️ 跨洲航班（行李直掛東京）", transportType: "flight",
+        hotel: "夜宿機上",
+        timeline: [
+          { time: "06:00 前", text: "搭 Malpensa Express 抵達米蘭 MXP 第 1 航廈，預留 3 小時以上辦理報到與 VAT 退稅蓋章。" },
+          { time: "09:20 – 11:25", text: "起飛前往哥本哈根 CPH（轉機僅 1h20m，兩段皆在 T3，行李直掛東京）。" },
+          { time: "11:25 – 12:45", text: "抵達 CPH 後直接前往非申根區辦理出境護照查驗，12:45 準時起飛往東京。" }
+        ],
+        note: "極重要：因行李直掛東京，所有手提與託運退稅單皆須在米蘭 MXP 機場完成海關蓋章！"
+      },
+      {
+        day: "D15", date: "6/24 (四)", phase: "phase5",
+        route: "東京羽田機場 HND → 台北松山機場 TSA",
+        transport: "✈️ 長榮 BR191（商務艙 D）", transportType: "flight",
+        hotel: "溫暖的家",
+        timeline: [
+          { time: "07:55", text: "降落東京羽田機場（轉機時間約 4 小時 45 分，確認行李直掛台北無須入境）。" },
+          { time: "12:40 – 15:05", text: "搭乘長榮航空 BR191（商務艙 D，波音 787-10，飛行 3h25m）平安返抵台北松山機場。" }
+        ],
+        note: "圓滿結束 15 天歐洲之旅！"
+      }
+    ];
+
+    // ==========================================
+    // 安全字串跳脫與剪貼簿輔助函式
+    // ==========================================
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast(successMsg);
+        }).catch(function () {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("⚠️ 複製失敗，請手動選取複製");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==========================================
+    // 渲染每日行程
+    // ==========================================
+    var currentFilter = "all";
+
+    function getTransportTagClass(type) {
+      if (type === "charter") return "tag tag-charter";
+      if (type === "flight") return "tag tag-flight";
+      if (type === "ferry") return "tag tag-ferry";
+      return "tag tag-train";
+    }
+
+    function renderItinerary() {
+      var keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+      var container = document.getElementById("itineraryList");
+      container.innerHTML = "";
+
+      var filtered = itineraryData.filter(function (item) {
+        var matchFilter =
+          currentFilter === "all" ||
+          item.phase === currentFilter ||
+          (currentFilter === "charter" && item.transportType === "charter") ||
+          (currentFilter === "flight" && item.transportType === "flight");
+
+        var timelineText = item.timeline.map(function (t) { return t.time + " " + t.text; }).join(" ");
+        var blob = (item.day + " " + item.date + " " + item.route + " " + item.transport + " " + item.hotel + " " + item.note + " " + timelineText).toLowerCase();
+        var matchKeyword = !keyword || blob.indexOf(keyword) !== -1;
+
+        return matchFilter && matchKeyword;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="section-card" style="text-align:center; color:var(--muted);">找不到符合「' + escapeHtml(keyword) + '」的行程，請嘗試其他關鍵字。</div>';
+        return;
+      }
+
+      filtered.forEach(function (item, idx) {
+        var card = document.createElement("div");
+        card.className = "day-card" + (keyword || idx < 2 ? " open" : "");
+
+        var timelineHtml = item.timeline.map(function (t) {
+          return '<li><span class="time-pill">' + escapeHtml(t.time) + '</span>' + escapeHtml(t.text) + '</li>';
+        }).join("");
+
+        var noteHtml = item.note ? '<div class="callout"><strong>📌 執行提醒：</strong>' + escapeHtml(item.note) + '</div>' : "";
+
+        card.innerHTML =
+          '<div class="day-header">' +
+            '<div class="day-title-wrap">' +
+              '<span class="day-badge">' + escapeHtml(item.day) + '</span>' +
+              '<span class="day-date">' + escapeHtml(item.date) + '</span>' +
+              '<span class="day-route">' + escapeHtml(item.route) + '</span>' +
+            '</div>' +
+            '<div class="day-tags">' +
+              '<span class="' + getTransportTagClass(item.transportType) + '">' + escapeHtml(item.transport) + '</span>' +
+              '<span class="chevron">▼</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="day-body">' +
+            '<div class="meta-strip">' +
+              '<div class="meta-item"><strong>🏨 當晚住宿：</strong>' + escapeHtml(item.hotel) + '</div>' +
+              '<div class="meta-item"><strong>🚦 主要交通：</strong>' + escapeHtml(item.transport) + '</div>' +
+            '</div>' +
+            '<ul class="timeline">' + timelineHtml + '</ul>' +
+            noteHtml +
+          '</div>';
+
+        card.querySelector(".day-header").addEventListener("click", function () {
+          card.classList.toggle("open");
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    function expandAllDays(open) {
+      document.querySelectorAll(".day-card").forEach(function (c) {
+        if (open) c.classList.add("open");
+        else c.classList.remove("open");
+      });
+    }
+
+    function resetFilters() {
+      document.getElementById("searchInput").value = "";
+      currentFilter = "all";
+      document.querySelectorAll("#filterChips .chip").forEach(function (c) {
+        c.classList.toggle("active", c.getAttribute("data-filter") === "all");
+      });
+      renderItinerary();
+    }
+
+    // ==========================================
+    // 行前待辦檢核表 (LocalStorage)
+    // ==========================================
+    var defaultTodos = [
+      { id: "t1", when: "立即 / 出發前 8–10 個月", title: "確認並重訂 D3（6/12）哥本哈根 → 巴里機票", note: "原報價為 9/18；若直飛時間不佳，同步查 CPH → FCO/MXP → BRI 義航聯程（含 23kg 行李）", done: false },
+      { id: "t2", when: "出發前 6–8 個月", title: "搶訂稀缺住宿：D4 馬泰拉洞穴飯店、D7–D8 瓦萊塔老城、D10–D11 蘇連多", note: "6 人需 3 間雙人房，選可免費取消；瓦萊塔務必確認有無電梯或低樓層", done: false },
+      { id: "t3", when: "出發前 6–8 個月", title: "預訂其餘城市住宿：東京、哥本哈根、巴里、莫諾波利、拿坡里、米蘭", note: "莫諾波利推薦訂公寓；米蘭住中央車站或 Cadorna 站旁方便清晨搭機場快線", done: false },
+      { id: "t4", when: "出發前 5–6 個月", title: "預訂兩段歐洲廉航：D7（6/16）BRI→MLA、D9（6/18）MLA→NAP", note: "務必加購 6 人託運行李（20–23kg 內）；D7 選下午班次避開 06:30 早班", done: false },
+      { id: "t5", when: "出發前 3–4 個月", title: "預約 8–9 人座長軸商務包車（D5、D6、D12 及建議加訂之 D7、D8、D10）", note: "詢價時註明「6 位成人 + 6 件 24–26 吋行李箱」，確認為長軸車型", done: false },
+      { id: "t6", when: "出發前 3–4 個月", title: "預訂 D12（6/21）拿坡里 → 米蘭義大利高鐵", note: "選 17:30 後出發且為可改期（Flex / Prima）票種，避免阿瑪菲塞車誤點", done: false },
+      { id: "t7", when: "出發前 2–3 個月", title: "搶訂 D13（6/22）米蘭《最後的晚餐》6 人同一場次門票", note: "官網於前 2–3 個月季度開賣（週一休館）；未搶到則改訂授權導覽團", done: false },
+      { id: "t8", when: "出發前 1–2 個月", title: "預訂 D4 巴里→馬泰拉巴士票、D11 蘇連多⇄卡布里首班快艇票", note: "週日班次與船位緊張，建議提前網購鎖定首班快艇", done: false },
+      { id: "t9", when: "出發前 1 個月", title: "檢查 6 人護照效期（至 2027/9/24 後）、歐盟 ETIAS 規定與英式三孔轉接頭", note: "行李統一收斂為每人 1 個 24–26 吋行李箱（20kg 內）+ 1 個隨身包", done: false }
+    ];
+
+    var todos = [];
+    try {
+      var savedTodos = localStorage.getItem("eu2027_todos");
+      todos = savedTodos ? JSON.parse(savedTodos) : defaultTodos;
+    } catch (e) {
+      todos = defaultTodos;
+    }
+
+    function saveTodos() {
+      try {
+        localStorage.setItem("eu2027_todos", JSON.stringify(todos));
+      } catch (e) {}
+      renderTodos();
+    }
+
+    function renderTodos() {
+      var container = document.getElementById("checklistContainer");
+      container.innerHTML = "";
+      var doneCount = todos.filter(function (t) { return t.done; }).length;
+      var pct = todos.length ? Math.round((doneCount / todos.length) * 100) : 0;
+      document.getElementById("todoProgressTab").textContent = pct + "%";
+
+      todos.forEach(function (t) {
+        var div = document.createElement("div");
+        div.className = "todo-item" + (t.done ? " done" : "");
+
+        var checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = !!t.done;
+        checkbox.addEventListener("change", function () {
+          todos = todos.map(function (item) {
+            return item.id === t.id ? Object.assign({}, item, { done: !item.done }) : item;
+          });
+          saveTodos();
+        });
+
+        var content = document.createElement("div");
+        content.style.flex = "1";
+        content.innerHTML =
+          '<span class="todo-when">' + escapeHtml(t.when) + '</span>' +
+          '<div class="todo-title">' + escapeHtml(t.title) + '</div>' +
+          (t.note ? '<div class="todo-note">' + escapeHtml(t.note) + '</div>' : '');
+
+        div.appendChild(checkbox);
+        div.appendChild(content);
+        container.appendChild(div);
+      });
+    }
+
+    function addCustomTodo() {
+      var input = document.getElementById("newTodoText");
+      var val = input.value.trim();
+      if (!val) return;
+      todos.unshift({
+        id: "custom_" + Date.now(),
+        when: "自訂待辦項目",
+        title: val,
+        note: "",
+        done: false
+      });
+      input.value = "";
+      saveTodos();
+      showToast("✅ 已新增待辦項目");
+    }
+
+    // ==========================================
+    // 團員意見調查：Google Apps Script 雲端即時同步
+    // ==========================================
+    var surveyResponses = [];
+
+    var questionConfig = [
+      {
+        key: "milanExtra",
+        title: "1. 米蘭需要再增加一天旅遊嗎？",
+        options: [
+          "不需要，維持目前米蘭 1.5 天即可",
+          "需要，米蘭再增加 1 天（可排科莫湖／購物）",
+          "都可以，配合多數人決定"
+        ]
+      },
+      {
+        key: "tokyoExtra",
+        title: "2. 回程時需要停留東京一天嗎？",
+        options: [
+          "不需要，直接轉機回台北即可",
+          "需要，回程入境東京多停 1 天採買美食",
+          "都可以，視機票改票與住宿費用而定"
+        ]
+      },
+      {
+        key: "dateChange",
+        title: "3. 出發／回程時間需要異動嗎？",
+        options: [
+          "維持原訂 6/10 (四) – 6/24 (四) 不用異動",
+          "需要微調日期（請於下方說明偏好區間）",
+          "配合增減米蘭或東京天數順延／提前"
+        ]
+      }
+    ];
+
+    function setSyncBadge(state, text) {
+      var badge = document.getElementById("syncStatusBadge");
+      badge.className = "sync-badge" + (state ? " " + state : "");
+      badge.textContent = text;
+    }
+
+    function normalizeOptionText(val) {
+      return String(val || "").replace(/\s+/g, "");
+    }
+
+    function fetchCloudResponses(showNotification) {
+      setSyncBadge("loading", "⏳ 同步雲端資料中...");
+      fetch(GAS_API_URL)
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
+          if (json && json.status === "success" && Array.isArray(json.data)) {
+            surveyResponses = json.data.filter(function (r) {
+              return r && r.name && String(r.name).trim() !== "";
+            });
+            try {
+              localStorage.setItem("eu2027_survey_cache", JSON.stringify(surveyResponses));
+            } catch (e) {}
+            setSyncBadge("", "☁️ 雲端已同步");
+            renderSurveyStats();
+            if (showNotification) showToast("✅ 已從 Google 試算表更新最新統計！");
+          } else {
+            throw new Error((json && json.message) || "讀取格式異常");
+          }
+        })
+        .catch(function (err) {
+          console.error(err);
+          try {
+            surveyResponses = JSON.parse(localStorage.getItem("eu2027_survey_cache") || "[]");
+          } catch (e) {
+            surveyResponses = [];
+          }
+          setSyncBadge("error", "⚠️ 離線快取模式");
+          renderSurveyStats();
+          if (showNotification) showToast("⚠️ 雲端連線暫時異常，目前顯示本機快取資料");
+        });
+    }
+
+    function renderSurveyStats() {
+      var total = surveyResponses.length;
+      document.getElementById("surveyCountTab").textContent = total;
+      document.getElementById("totalVoters").textContent = total;
+
+      var banner = document.getElementById("surveySummaryBanner");
+      if (total === 0) {
+        banner.innerHTML = "目前尚未有團員填寫意見，歡迎成為第一位投票者！填寫後資料會即時寫入 Google 試算表。";
+      } else {
+        var names = surveyResponses.map(function (r) { return escapeHtml(r.name); }).join("、");
+        banner.innerHTML = "<strong>目前已收齊 " + total + " / 6 位團員意見</strong>（" + names + "）。下方為即時雲端統計結果：";
+      }
+
+      var statsContainer = document.getElementById("surveyStatsContainer");
+      statsContainer.innerHTML = "";
+
+      questionConfig.forEach(function (q) {
+        var block = document.createElement("div");
+        block.className = "stat-block";
+        var html = '<div class="stat-title">' + escapeHtml(q.title) + '</div>';
+
+        q.options.forEach(function (opt) {
+          var voters = surveyResponses.filter(function (r) {
+            return normalizeOptionText(r[q.key]) === normalizeOptionText(opt);
+          });
+          var count = voters.length;
+          var pct = total ? Math.round((count / total) * 100) : 0;
+
+          var voterPillsHtml = voters.length
+            ? '<div class="voter-pills">' + voters.map(function (v) { return '<span class="voter-pill">' + escapeHtml(v.name) + '</span>'; }).join("") + '</div>'
+            : "";
+
+          html +=
+            '<div class="bar-row">' +
+              '<div class="bar-meta">' +
+                '<span>' + escapeHtml(opt) + '</span>' +
+                '<strong>' + count + ' 票 (' + pct + '%)</strong>' +
+              '</div>' +
+              '<div class="bar-track">' +
+                '<div class="bar-fill" style="width:' + pct + '%"></div>' +
+              '</div>' +
+              voterPillsHtml +
+            '</div>';
+        });
+
+        block.innerHTML = html;
+        statsContainer.appendChild(block);
+      });
+
+      var listContainer = document.getElementById("individualResponses");
+      listContainer.innerHTML = "";
+      if (total === 0) {
+        listContainer.innerHTML = '<div style="color:var(--muted); font-size:0.88rem;">尚無個人回覆紀錄。</div>';
+        return;
+      }
+
+      surveyResponses.forEach(function (r) {
+        var card = document.createElement("div");
+        card.className = "response-card";
+        card.title = "點擊載入此人選項進行修改";
+
+        var notePart = r.note ? '<br/>• <strong>其他說明：</strong><span style="color:#1e3a8a;">' + escapeHtml(r.note) + '</span>' : "";
+        card.innerHTML =
+          '<div class="response-head">' +
+            '<strong>👤 ' + escapeHtml(r.name) + '</strong>' +
+            '<span style="font-size:0.78rem; color:var(--muted);">' + escapeHtml(r.updatedAt || "") + '</span>' +
+          '</div>' +
+          '<div style="font-size:0.85rem; line-height:1.6;">' +
+            '• <strong>米蘭加一天：</strong>' + escapeHtml(r.milanExtra) + '<br/>' +
+            '• <strong>回程東京停一天：</strong>' + escapeHtml(r.tokyoExtra) + '<br/>' +
+            '• <strong>時間異動：</strong>' + escapeHtml(r.dateChange) +
+            notePart +
+          '</div>';
+
+        card.addEventListener("click", function () {
+          loadResponseToForm(r);
+        });
+
+        listContainer.appendChild(card);
+      });
+    }
+
+    function loadResponseToForm(found) {
+      if (!found) return;
+      document.getElementById("voterName").value = found.name || "";
+      document.getElementById("voterNote").value = found.note || "";
+
+      ["milanExtra", "tokyoExtra", "dateChange"].forEach(function (field) {
+        document.querySelectorAll('input[name="' + field + '"]').forEach(function (radio) {
+          var match = normalizeOptionText(radio.value) === normalizeOptionText(found[field]);
+          radio.checked = match;
+          radio.closest(".radio-option").classList.toggle("selected", match);
+        });
+      });
+      showToast("已載入「" + found.name + "」的紀錄，修改後按送出即可覆蓋更新");
+    }
+
+    function copySurveySummary() {
+      if (surveyResponses.length === 0) {
+        showToast("目前尚無投票資料可複製");
+        return;
+      }
+      var lines = [];
+      lines.push("📊【2027 歐洲 15 天團員意見調查統計】（已填 " + surveyResponses.length + "/6 人）");
+      lines.push("🔗 線上行程與投票網址：" + PUBLIC_SITE_URL);
+      lines.push("");
+
+      questionConfig.forEach(function (q) {
+        lines.push(q.title);
+        q.options.forEach(function (opt) {
+          var voters = surveyResponses.filter(function (r) {
+            return normalizeOptionText(r[q.key]) === normalizeOptionText(opt);
+          }).map(function (v) { return v.name; });
+          var suffix = voters.length ? "（" + voters.join("、") + "）" : "";
+          lines.push("  - " + opt + "：" + voters.length + " 票" + suffix);
+        });
+        lines.push("");
+      });
+
+      var notes = surveyResponses.filter(function (r) { return r.note; }).map(function (r) {
+        return "  • " + r.name + "：" + r.note;
+      });
+      if (notes.length) {
+        lines.push("💬 其他意見補充：");
+        notes.forEach(function (n) { lines.push(n); });
+      }
+
+      copyTextToClipboard(lines.join("\n"), "📋 已複製統計摘要與網址，可直接貼到 LINE 群組！");
+    }
+
+    function showToast(msg) {
+      var toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(function () {
+        toast.classList.remove("show");
+      }, 3200);
+    }
+
+    // ==========================================
+    // 事件綁定與初始化
+    // ==========================================
+    function handleCopyShareUrl() {
+      copyTextToClipboard(PUBLIC_SITE_URL, "🔗 已複製行程網站連結，可直接貼到 LINE 群組！");
+    }
+
+    document.getElementById("btnCopyShareUrlTop").addEventListener("click", handleCopyShareUrl);
+    document.getElementById("btnCopyShareUrlFooter").addEventListener("click", handleCopyShareUrl);
+
+    document.getElementById("btnExpandAll").addEventListener("click", function () { expandAllDays(true); });
+    document.getElementById("btnCollapseAll").addEventListener("click", function () { expandAllDays(false); });
+    document.getElementById("btnPrint").addEventListener("click", function () {
+      expandAllDays(true);
+      window.print();
+    });
+    document.getElementById("btnResetFilters").addEventListener("click", resetFilters);
+    document.getElementById("searchInput").addEventListener("input", renderItinerary);
+
+    document.getElementById("filterChips").addEventListener("click", function (e) {
+      if (!e.target.classList.contains("chip")) return;
+      document.querySelectorAll("#filterChips .chip").forEach(function (c) { c.classList.remove("active"); });
+      e.target.classList.add("active");
+      currentFilter = e.target.getAttribute("data-filter");
+      renderItinerary();
+    });
+
+    document.querySelectorAll("#mainTabs .tab-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll("#mainTabs .tab-btn").forEach(function (b) { b.classList.remove("active"); });
+        document.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.remove("active"); });
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.getAttribute("data-tab")).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll('.radio-stack input[type="radio"]').forEach(function (radio) {
+      radio.addEventListener("change", function () {
+        var stack = radio.closest(".radio-stack");
+        stack.querySelectorAll(".radio-option").forEach(function (opt) { opt.classList.remove("selected"); });
+        radio.closest(".radio-option").classList.add("selected");
+      });
+    });
+
+    document.getElementById("surveyForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("voterName").value.trim();
+      var milanEl = document.querySelector('input[name="milanExtra"]:checked');
+      var tokyoEl = document.querySelector('input[name="tokyoExtra"]:checked');
+      var dateEl = document.querySelector('input[name="dateChange"]:checked');
+      var note = document.getElementById("voterNote").value.trim();
+
+      if (!name || !milanEl || !tokyoEl || !dateEl) return;
+
+      var payload = {
+        name: name,
+        milanExtra: milanEl.value,
+        tokyoExtra: tokyoEl.value,
+        dateChange: dateEl.value,
+        note: note
+      };
+
+      var btn = document.getElementById("submitSurveyBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ 正在寫入雲端試算表...";
+      setSyncBadge("loading", "⏳ 上傳中...");
+
+      fetch(GAS_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (result) {
+          if (result && result.status === "success") {
+            showToast("✅ " + name + " 的意見已成功寫入雲端！");
+            fetchCloudResponses(false);
+          } else {
+            throw new Error((result && result.message) || "寫入失敗");
+          }
+        })
+        .catch(function (err) {
+          console.error(err);
+          showToast("❌ 送出失敗，請檢查網路或 Apps Script 部署權限");
+          setSyncBadge("error", "⚠️ 同步失敗");
+        })
+        .finally(function () {
+          btn.disabled = false;
+          btn.textContent = "☁️ 送出並同步至雲端";
+        });
+    });
+
+    document.getElementById("btnRefreshCloud").addEventListener("click", function () {
+      fetchCloudResponses(true);
+    });
+    document.getElementById("btnCopySurvey").addEventListener("click", copySurveySummary);
+    document.getElementById("btnAddTodo").addEventListener("click", addCustomTodo);
+    document.getElementById("btnCopyCharter").addEventListener("click", function () {
+      var text = document.getElementById("charterTemplateText").textContent;
+      copyTextToClipboard(text, "📋 已複製完整包車詢價規格！");
+    });
+
+    // 啟動初始化
+    renderItinerary();
+    renderTodos();
+    fetchCloudResponses(false);
+  })();
+</script>
+</body>
+</html>
