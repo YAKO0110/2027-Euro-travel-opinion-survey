@@ -789,7 +789,7 @@
   <!-- TAB 2: SURVEY (CLOUD SYNCED) -->
   <section id="tab-survey" class="tab-panel">
     <div class="callout" style="margin-top:0; margin-bottom:16px;">
-      <strong>💡 排程與機票價格原則提醒：</strong> 原則上 <strong>東京出發（D2）與米蘭回程（D14）請避開星期六／日</strong>，週末商務艙與跨洲航段票價會明顯較貴。目前原規劃為 <strong>6/11 (五) 東京出發、6/23 (三) 米蘭回程</strong>，已避開週末高價時段。
+      <strong>💡 排程與機票價格原則提醒：</strong> 原則上 <strong>東京出發（D2）與米蘭回程（D14）請避開星期六／日</strong>，週末商務艙與跨洲航段票價會明顯較貴。<strong>6/11（週五）</strong>與 <strong>8/30（週一）</strong> 東京出發皆已避開週末高價時段！
     </div>
 
     <div class="survey-grid">
@@ -805,13 +805,22 @@
         </div>
         <form id="surveyForm">
           <div class="form-group">
-            <label class="form-label" for="voterName">1. 填寫人姓名 <span style="color:#b91c1c">*</span></label>
-            <div class="form-hint" id="voterNameHint">若要修改已送出的意見，可直接點擊右側（手機版在下方）的個人卡片載入</div>
-            <input type="text" id="voterName" class="text-input" placeholder="例如：王小明" required />
+            <label class="form-label">2. 偏好的東京出發日期選擇（必填四選一） <span style="color:#b91c1c">*</span></label>
+            <div class="form-hint">6/11 為週五（初夏花季、日照最長），8/30 為週一（避開暑期尖峰、氣溫較涼爽）；若選「另外時間」請填寫具體日期區間</div>
+            <div class="radio-stack" data-name="departureDate">
+              <label class="radio-option"><input type="radio" name="departureDate" value="6/11 (五) 東京出發（原訂 6/10 台北飛東京、6/24 返台）" required /> 6/11 (五) 東京出發（原訂 6/10 台北飛東京、6/24 返台）</label>
+              <label class="radio-option"><input type="radio" name="departureDate" value="8/30 (一) 東京出發（避開週末高價時段）" /> 8/30 (一) 東京出發（避開週末高價時段）</label>
+              <label class="radio-option"><input type="radio" name="departureDate" value="6/11 或 8/30 都可以" /> 6/11 或 8/30 都可以</label>
+              <label class="radio-option"><input type="radio" name="departureDate" value="另外時間（請於下方填寫具體日期區間）" /> 另外時間（請於下方填寫具體日期區間）</label>
+            </div>
+            <div id="customDateWrap" style="display:none; margin-top:10px; padding:10px 12px; background:#eff6ff; border:1px solid #93c5fd; border-radius:8px;">
+              <label class="form-label" for="customDateInput" style="font-size:0.86rem; color:#1e3a8a; margin-bottom:4px;">📅 請提供偏好的具體日期區間 <span style="color:#b91c1c">*</span></label>
+              <input type="text" id="customDateInput" class="text-input" placeholder="例如：9/6 (一) 東京出發（9/5 台北出發 – 9/19 返台）" />
+            </div>
           </div>
 
           <div class="form-group">
-            <label class="form-label">2. 需要「米蘭」再增加一天旅遊嗎？</label>
+            <label class="form-label">3. 需要「米蘭」再增加一天旅遊嗎？</label>
             <div class="form-hint">目前米蘭排 D12 晚抵達、D13 全日市區、D14 一早離開（增加一天可排科莫湖或悠閒購物）</div>
             <div class="radio-stack" data-name="milanExtra">
               <label class="radio-option"><input type="radio" name="milanExtra" value="不需要，維持目前米蘭 1.5 天即可" required /> 不需要，維持目前米蘭 1.5 天即可</label>
@@ -821,7 +830,7 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label">3. 需要在「回程時停留東京一天」嗎？</label>
+            <label class="form-label">4. 需要在「回程時停留東京一天」嗎？</label>
             <div class="form-hint">目前 D15 為 07:55 抵羽田 → 12:40 飛松山（轉機 4h45m 不入境）</div>
             <div class="radio-stack" data-name="tokyoExtra">
               <label class="radio-option"><input type="radio" name="tokyoExtra" value="不需要，直接轉機回台北即可" required /> 不需要，直接轉機回台北即可</label>
@@ -831,17 +840,17 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label">4. 整體出發／回程時間需要異動嗎？</label>
+            <label class="form-label">5. 整體出發／回程時間是否還需其他微調？</label>
             <div class="form-hint">原則上東京出發與米蘭回程皆避開星期六／日</div>
             <div class="radio-stack" data-name="dateChange">
-              <label class="radio-option"><input type="radio" name="dateChange" value="維持原訂 6/10 (四) – 6/24 (四) 不用異動" required /> 維持原訂 6/10 (四) – 6/24 (四) 不用異動</label>
+              <label class="radio-option"><input type="radio" name="dateChange" value="維持原訂不用異動" required /> 維持原訂不用異動</label>
               <label class="radio-option"><input type="radio" name="dateChange" value="需要微調日期（請於下方說明偏好區間）" /> 需要微調日期（請於下方說明偏好區間）</label>
               <label class="radio-option"><input type="radio" name="dateChange" value="配合增減米蘭或東京天數順延／提前" /> 配合增減米蘭或東京天數順延／提前</label>
             </div>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="voterNote">5. 其他意見說明（選填）</label>
+            <label class="form-label" for="voterNote">6. 其他意見說明（選填）</label>
             <textarea id="voterNote" class="textarea-input" rows="3" placeholder="例如：希望調整的具體日期、特定想吃的餐廳、體力或行李考量..."></textarea>
           </div>
 
@@ -1510,8 +1519,18 @@
 
     var questionConfig = [
       {
+        key: "departureDate",
+        title: "1. 偏好的東京出發日期選擇",
+        options: [
+          "6/11 (五) 東京出發（原訂 6/10 台北飛東京、6/24 返台）",
+          "8/30 (一) 東京出發（避開週末高價時段）",
+          "6/11 或 8/30 都可以",
+          "另外時間（請於下方填寫具體日期區間）"
+        ]
+      },
+      {
         key: "milanExtra",
-        title: "1. 米蘭需要再增加一天旅遊嗎？",
+        title: "2. 米蘭需要再增加一天旅遊嗎？",
         options: [
           "不需要，維持目前米蘭 1.5 天即可",
           "需要，米蘭再增加 1 天（可排科莫湖／購物）",
@@ -1520,7 +1539,7 @@
       },
       {
         key: "tokyoExtra",
-        title: "2. 回程時需要停留東京一天嗎？",
+        title: "3. 回程時需要停留東京一天嗎？",
         options: [
           "不需要，直接轉機回台北即可",
           "需要，回程入境東京多停 1 天採買美食",
@@ -1529,14 +1548,29 @@
       },
       {
         key: "dateChange",
-        title: "3. 出發／回程時間需要異動嗎？",
+        title: "4. 整體出發／回程時間是否還需其他微調？",
         options: [
-          "維持原訂 6/10 (四) – 6/24 (四) 不用異動",
+          "維持原訂不用異動",
           "需要微調日期（請於下方說明偏好區間）",
           "配合增減米蘭或東京天數順延／提前"
         ]
       }
     ];
+
+    var CUSTOM_DATE_OPTION = "另外時間（請於下方填寫具體日期區間）";
+
+    function toggleCustomDateInput(show) {
+      var wrap = document.getElementById("customDateWrap");
+      var input = document.getElementById("customDateInput");
+      if (!wrap || !input) return;
+      if (show) {
+        wrap.style.display = "block";
+        input.setAttribute("required", "required");
+      } else {
+        wrap.style.display = "none";
+        input.removeAttribute("required");
+      }
+    }
 
     function setSyncBadge(state, text) {
       var badge = document.getElementById("syncStatusBadge");
@@ -1548,15 +1582,73 @@
       return String(val || "").replace(/\s+/g, "");
     }
 
+    // 相容解析雲端資料：還原 [出發日期: ...] 與自訂日期區間，無須修改現有 GAS 後端
+    function parseCloudRecord(r) {
+      var rawDateChange = String(r.dateChange || "").trim();
+      var depDate = String(r.departureDate || "").trim();
+      var customDateText = "";
+      var pureDateChange = rawDateChange;
+
+      var tagMatch = rawDateChange.match(/^\[出發日期:\s*(.+?)\]\s*(.*)$/);
+      if (tagMatch) {
+        var insideTag = tagMatch[1].trim();
+        pureDateChange = tagMatch[2].trim();
+        var customMatch = insideTag.match(/^另外時間\s*\((.+)\)$/);
+        if (customMatch) {
+          depDate = CUSTOM_DATE_OPTION;
+          customDateText = customMatch[1].trim();
+        } else {
+          depDate = insideTag;
+        }
+      } else if (!depDate && rawDateChange.indexOf("｜微調：") !== -1) {
+        var parts = rawDateChange.split("｜微調：");
+        depDate = parts[0].trim();
+        pureDateChange = parts[1].trim();
+      } else if (!depDate) {
+        if (rawDateChange.indexOf("6/11") !== -1 && rawDateChange.indexOf("8/30") !== -1) {
+          depDate = "6/11 或 8/30 都可以";
+        } else if (rawDateChange.indexOf("6/11") !== -1 || rawDateChange.indexOf("6/10") !== -1) {
+          depDate = "6/11 (五) 東京出發（原訂 6/10 台北飛東京、6/24 返台）";
+        } else if (rawDateChange.indexOf("8/30") !== -1) {
+          depDate = "8/30 (一) 東京出發（避開週末高價時段）";
+        } else {
+          depDate = "尚未選擇日期（舊紀錄）";
+        }
+      }
+
+      if (
+        normalizeOptionText(pureDateChange) === normalizeOptionText("維持原訂 6/10 (四) – 6/24 (四) 不用異動") ||
+        normalizeOptionText(pureDateChange) === normalizeOptionText("維持所選梯次天數不用異動")
+      ) {
+        pureDateChange = "維持原訂不用異動";
+      }
+
+      var depDisplay = depDate === CUSTOM_DATE_OPTION && customDateText
+        ? "另外時間（" + customDateText + "）"
+        : depDate;
+
+      return {
+        name: String(r.name || "").trim(),
+        departureDate: depDate,
+        customDateText: customDateText,
+        departureDisplay: depDisplay,
+        milanExtra: String(r.milanExtra || ""),
+        tokyoExtra: String(r.tokyoExtra || ""),
+        dateChange: pureDateChange,
+        note: String(r.note || ""),
+        updatedAt: String(r.updatedAt || "")
+      };
+    }
+
     function fetchCloudResponses(showNotification) {
       setSyncBadge("loading", "⏳ 同步雲端資料中...");
       fetch(GAS_API_URL)
         .then(function (res) { return res.json(); })
         .then(function (json) {
           if (json && json.status === "success" && Array.isArray(json.data)) {
-            surveyResponses = json.data.filter(function (r) {
-              return r && r.name && String(r.name).trim() !== "";
-            });
+            surveyResponses = json.data
+              .filter(function (r) { return r && r.name && String(r.name).trim() !== ""; })
+              .map(parseCloudRecord);
             try {
               localStorage.setItem("eu2027_survey_cache", JSON.stringify(surveyResponses));
             } catch (e) {}
@@ -1570,7 +1662,8 @@
         .catch(function (err) {
           console.error(err);
           try {
-            surveyResponses = JSON.parse(localStorage.getItem("eu2027_survey_cache") || "[]");
+            var cached = JSON.parse(localStorage.getItem("eu2027_survey_cache") || "[]");
+            surveyResponses = cached.map(parseCloudRecord);
           } catch (e) {
             surveyResponses = [];
           }
@@ -1609,7 +1702,12 @@
           var pct = total ? Math.round((count / total) * 100) : 0;
 
           var voterPillsHtml = voters.length
-            ? '<div class="voter-pills">' + voters.map(function (v) { return '<span class="voter-pill">' + escapeHtml(v.name) + '</span>'; }).join("") + '</div>'
+            ? '<div class="voter-pills">' + voters.map(function (v) {
+                var label = (q.key === "departureDate" && v.customDateText)
+                  ? v.name + "（" + v.customDateText + "）"
+                  : v.name;
+                return '<span class="voter-pill">' + escapeHtml(label) + '</span>';
+              }).join("") + '</div>'
             : "";
 
           html +=
@@ -1652,9 +1750,10 @@
             '</div>' +
           '</div>' +
           '<div style="font-size:0.85rem; line-height:1.6;">' +
+            '• <strong>偏好出發日期：</strong>' + escapeHtml(r.departureDisplay || r.departureDate) + '<br/>' +
             '• <strong>米蘭加一天：</strong>' + escapeHtml(r.milanExtra) + '<br/>' +
             '• <strong>回程東京停一天：</strong>' + escapeHtml(r.tokyoExtra) + '<br/>' +
-            '• <strong>時間異動：</strong>' + escapeHtml(r.dateChange) +
+            '• <strong>時間微調：</strong>' + escapeHtml(r.dateChange) +
             notePart +
           '</div>';
 
@@ -1689,6 +1788,7 @@
         document.querySelectorAll(".radio-option").forEach(function (opt) {
           opt.classList.remove("selected");
         });
+        toggleCustomDateInput(false);
       }
       document.getElementById("surveyFormHeading").textContent = "✍️ 填寫／更新個人意見";
       document.getElementById("editModeBanner").classList.remove("active");
@@ -1700,14 +1800,17 @@
     function loadResponseToForm(found) {
       if (!found) return;
       document.getElementById("voterNote").value = found.note || "";
+      document.getElementById("customDateInput").value = found.customDateText || "";
 
-      ["milanExtra", "tokyoExtra", "dateChange"].forEach(function (field) {
+      ["departureDate", "milanExtra", "tokyoExtra", "dateChange"].forEach(function (field) {
         document.querySelectorAll('input[name="' + field + '"]').forEach(function (radio) {
           var match = normalizeOptionText(radio.value) === normalizeOptionText(found[field]);
           radio.checked = match;
           radio.closest(".radio-option").classList.toggle("selected", match);
         });
       });
+
+      toggleCustomDateInput(normalizeOptionText(found.departureDate) === normalizeOptionText(CUSTOM_DATE_OPTION));
 
       enterEditMode(found.name || "");
 
@@ -1733,7 +1836,9 @@
         q.options.forEach(function (opt) {
           var voters = surveyResponses.filter(function (r) {
             return normalizeOptionText(r[q.key]) === normalizeOptionText(opt);
-          }).map(function (v) { return v.name; });
+          }).map(function (v) {
+            return (q.key === "departureDate" && v.customDateText) ? (v.name + ":" + v.customDateText) : v.name;
+          });
           var suffix = voters.length ? "（" + voters.join("、") + "）" : "";
           lines.push("  - " + opt + "：" + voters.length + " 票" + suffix);
         });
@@ -1801,24 +1906,44 @@
         var stack = radio.closest(".radio-stack");
         stack.querySelectorAll(".radio-option").forEach(function (opt) { opt.classList.remove("selected"); });
         radio.closest(".radio-option").classList.add("selected");
+        if (radio.name === "departureDate") {
+          var isCustom = radio.value === CUSTOM_DATE_OPTION;
+          toggleCustomDateInput(isCustom);
+          if (isCustom) {
+            var customInput = document.getElementById("customDateInput");
+            if (customInput) customInput.focus();
+          }
+        }
       });
     });
 
     document.getElementById("surveyForm").addEventListener("submit", function (e) {
       e.preventDefault();
       var name = document.getElementById("voterName").value.trim();
+      var depEl = document.querySelector('input[name="departureDate"]:checked');
       var milanEl = document.querySelector('input[name="milanExtra"]:checked');
       var tokyoEl = document.querySelector('input[name="tokyoExtra"]:checked');
       var dateEl = document.querySelector('input[name="dateChange"]:checked');
       var note = document.getElementById("voterNote").value.trim();
+      var customDateVal = document.getElementById("customDateInput").value.trim();
 
-      if (!name || !milanEl || !tokyoEl || !dateEl) return;
+      if (!name || !depEl || !milanEl || !tokyoEl || !dateEl) return;
+
+      if (depEl.value === CUSTOM_DATE_OPTION && !customDateVal) {
+        showToast("⚠️ 請填寫偏好的具體日期區間");
+        document.getElementById("customDateInput").focus();
+        return;
+      }
+
+      var encodedDepTag = depEl.value === CUSTOM_DATE_OPTION
+        ? "[出發日期: 另外時間 (" + customDateVal + ")]"
+        : "[出發日期: " + depEl.value + "]";
 
       var payload = {
         name: name,
         milanExtra: milanEl.value,
         tokyoExtra: tokyoEl.value,
-        dateChange: dateEl.value,
+        dateChange: encodedDepTag + " " + dateEl.value,
         note: note
       };
 
@@ -1839,6 +1964,10 @@
             showToast(wasEditing ? "✅ 已成功更新【" + name + "】的雲端意見！" : "✅ " + name + " 的意見已成功寫入雲端！");
             if (wasEditing) {
               exitEditMode(true);
+            } else {
+              document.getElementById("surveyForm").reset();
+              document.querySelectorAll(".radio-option").forEach(function (opt) { opt.classList.remove("selected"); });
+              toggleCustomDateInput(false);
             }
             fetchCloudResponses(false);
           } else {
