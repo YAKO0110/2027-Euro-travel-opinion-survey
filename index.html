@@ -879,8 +879,8 @@
             <label class="form-label">2. 偏好的東京出發日期選擇（必填四選一） <span style="color:#b91c1c">*</span></label>
             <div class="form-hint">6/11 為週五（初夏花季、日照最長），8/30 為週一（避開暑期尖峰、氣溫較涼爽）；若選「另外時間」請填寫具體日期區間</div>
             <div class="radio-stack" data-name="departureDate">
-              <label class="radio-option"><input type="radio" name="departureDate" value="6/11 (五) 東京出發（原訂 6/10 台北飛東京、6/24 返台）" required /> 6/11 (五) 東京出發（原訂 6/10 台北飛東京、6/24 返台）</label>
-              <label class="radio-option"><input type="radio" name="departureDate" value="8/30 (一) 東京出發（避開週末高價時段）" /> 8/30 (一) 東京出發（避開週末高價時段）</label>
+              <label class="radio-option"><input type="radio" name="departureDate" value="6/11 (五) 東京出發" required /> 6/11 (五) 東京出發（原訂 6/10 台北飛東京、6/24 返台）</label>
+              <label class="radio-option"><input type="radio" name="departureDate" value="8/30 (一) 東京出發" /> 8/30 (一) 東京出發（避開週末高價時段）</label>
               <label class="radio-option"><input type="radio" name="departureDate" value="6/11 或 8/30 都可以" /> 6/11 或 8/30 都可以</label>
               <label class="radio-option"><input type="radio" name="departureDate" value="另外時間（請於下方填寫具體日期區間）" /> 另外時間（請於下方填寫具體日期區間）</label>
             </div>
@@ -891,7 +891,27 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label">5. 整體出發／回程天數結構需要異動嗎？</label>
+            <label class="form-label">3. 需要「米蘭」再增加一天旅遊嗎？ <span style="color:#b91c1c">*</span></label>
+            <div class="form-hint">目前米蘭排 D12 晚抵達、D13 全日市區、D14 一早離開（增加一天可排科莫湖或悠閒購物）</div>
+            <div class="radio-stack" data-name="milanExtra">
+              <label class="radio-option"><input type="radio" name="milanExtra" value="不需要，維持目前米蘭 1.5 天即可" required /> 不需要，維持目前米蘭 1.5 天即可</label>
+              <label class="radio-option"><input type="radio" name="milanExtra" value="需要，米蘭再增加 1 天（可排科莫湖／購物）" /> 需要，米蘭再增加 1 天（可排科莫湖／購物）</label>
+              <label class="radio-option"><input type="radio" name="milanExtra" value="都可以，配合多數人決定" /> 都可以，配合多數人決定</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">4. 需要在「回程時停留東京一天」嗎？ <span style="color:#b91c1c">*</span></label>
+            <div class="form-hint">目前 D15 為 07:55 抵羽田 → 12:40 飛松山（轉機 4h45m 不入境）</div>
+            <div class="radio-stack" data-name="tokyoExtra">
+              <label class="radio-option"><input type="radio" name="tokyoExtra" value="不需要，直接轉機回台北即可" required /> 不需要，直接轉機回台北即可</label>
+              <label class="radio-option"><input type="radio" name="tokyoExtra" value="需要，回程入境東京多停 1 天採買美食" /> 需要，回程入境東京多停 1 天採買美食</label>
+              <label class="radio-option"><input type="radio" name="tokyoExtra" value="都可以，視機票改票與住宿費用而定" /> 都可以，視機票改票與住宿費用而定</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">5. 整體出發／回程天數結構需要異動嗎？ <span style="color:#b91c1c">*</span></label>
             <div class="form-hint">原則上東京出發與米蘭回程皆避開星期六／日</div>
             <div class="radio-stack" data-name="dateChange">
               <label class="radio-option"><input type="radio" name="dateChange" value="維持原訂不用異動" required /> 維持原訂不用異動</label>
@@ -1573,8 +1593,8 @@
         key: "departureDate",
         title: "1. 偏好的東京出發日期選擇",
         options: [
-          "6/11 (五) 東京出發（原訂 6/10 台北飛東京、6/24 返台）",
-          "8/30 (一) 東京出發（避開週末高價時段）",
+          "6/11 (五) 東京出發",
+          "8/30 (一) 東京出發",
           "6/11 或 8/30 都可以",
           "另外時間（請於下方填寫具體日期區間）"
         ]
@@ -1636,34 +1656,46 @@
     // 相容解析雲端資料：還原 [出發日期: ...] 與自訂日期區間，無須修改現有 GAS 後端
     function parseCloudRecord(r) {
       var rawDateChange = String(r.dateChange || "").trim();
+      var rawNote = String(r.note || "").trim();
       var depDate = String(r.departureDate || "").trim();
       var customDateText = "";
       var pureDateChange = rawDateChange;
+      var pureNote = rawNote;
 
       var tagMatch = rawDateChange.match(/^\[出發日期:\s*(.+?)\]\s*(.*)$/);
+      if (!tagMatch && rawNote) {
+        tagMatch = rawNote.match(/^\[出發日期:\s*(.+?)\]\s*(.*)$/);
+        if (tagMatch) {
+          pureNote = tagMatch[2].trim();
+        }
+      } else if (tagMatch) {
+        pureDateChange = tagMatch[2].trim();
+      }
+
       if (tagMatch) {
         var insideTag = tagMatch[1].trim();
-        pureDateChange = tagMatch[2].trim();
         var customMatch = insideTag.match(/^另外時間\s*\((.+)\)$/);
         if (customMatch) {
           depDate = CUSTOM_DATE_OPTION;
           customDateText = customMatch[1].trim();
+        } else if (insideTag.indexOf("6/11 或 8/30") !== -1) {
+          depDate = "6/11 或 8/30 都可以";
+        } else if (insideTag.indexOf("6/11") !== -1) {
+          depDate = "6/11 (五) 東京出發";
+        } else if (insideTag.indexOf("8/30") !== -1) {
+          depDate = "8/30 (一) 東京出發";
         } else {
           depDate = insideTag;
         }
-      } else if (!depDate && rawDateChange.indexOf("｜微調：") !== -1) {
-        var parts = rawDateChange.split("｜微調：");
-        depDate = parts[0].trim();
-        pureDateChange = parts[1].trim();
       } else if (!depDate) {
-        if (rawDateChange.indexOf("6/11") !== -1 && rawDateChange.indexOf("8/30") !== -1) {
+        if (rawDateChange.indexOf("6/11 或 8/30") !== -1) {
           depDate = "6/11 或 8/30 都可以";
-        } else if (rawDateChange.indexOf("6/11") !== -1 || rawDateChange.indexOf("6/10") !== -1) {
-          depDate = "6/11 (五) 東京出發（原訂 6/10 台北飛東京、6/24 返台）";
         } else if (rawDateChange.indexOf("8/30") !== -1) {
-          depDate = "8/30 (一) 東京出發（避開週末高價時段）";
+          depDate = "8/30 (一) 東京出發";
+        } else if (rawDateChange.indexOf("6/11") !== -1) {
+          depDate = "6/11 (五) 東京出發";
         } else {
-          depDate = "尚未選擇日期（舊紀錄）";
+          depDate = "未指定 / 舊紀錄";
         }
       }
 
@@ -1686,7 +1718,7 @@
         milanExtra: String(r.milanExtra || ""),
         tokyoExtra: String(r.tokyoExtra || ""),
         dateChange: pureDateChange,
-        note: String(r.note || ""),
+        note: pureNote,
         updatedAt: String(r.updatedAt || "")
       };
     }
