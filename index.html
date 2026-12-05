@@ -632,11 +632,66 @@
     .edit-mode-banner.active {
       display: flex;
     }
-    .text-input[readonly] {
-      background: #f1f5f9;
-      color: #334155;
-      font-weight: 700;
-      cursor: not-allowed;
+    .member-switcher-bar {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .member-switcher-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+    .member-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .member-quick-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .member-quick-btn:hover {
+      border-color: #2563eb;
+      color: #2563eb;
+      background: #eff6ff;
+    }
+    .member-quick-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+    .name-status-hint {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #f0fdfa;
+      color: #0f766e;
+      border: 1px solid #99f6e4;
+    }
+    .name-status-hint.is-update {
+      background: #eff6ff;
+      color: #1e3a8a;
+      border-color: #93c5fd;
     }
     .sync-badge {
       display: inline-flex;
@@ -796,14 +851,30 @@
       <!-- Left: Form -->
       <div class="section-card" id="surveyFormCard">
         <h2>
-          <span id="surveyFormHeading">✍️ 填寫／更新個人意見</span>
+          <span id="surveyFormHeading">✍️ 新增團員意見（支援 6 人接力填寫）</span>
           <span id="syncStatusBadge" class="sync-badge">☁️ 雲端已連線</span>
         </h2>
+        <div class="member-switcher-bar">
+          <div class="member-switcher-top">
+            <span style="font-weight:700; color:var(--primary);">👥 多人填寫模式（已填 <span id="formFilledCount">0</span>/6 人）</span>
+            <button type="button" class="btn btn-accent" id="btnNewMemberReset" style="padding:4px 11px; font-size:0.8rem;">➕ 新增其他團員（清空表單）</button>
+          </div>
+          <div class="member-pills-row" id="quickMemberPills">
+            <span style="font-size:0.78rem; color:var(--muted);">尚無已填名單，請直接在下方輸入第一位團員姓名</span>
+          </div>
+        </div>
         <div id="editModeBanner" class="edit-mode-banner">
           <span id="editModeText">✏️ 正在修改回覆</span>
-          <button type="button" class="btn btn-outline-dark" id="btnCancelEdit" style="padding:4px 10px; font-size:0.8rem;">取消修改 / 改填新團員</button>
+          <button type="button" class="btn btn-outline-dark" id="btnCancelEdit" style="padding:4px 10px; font-size:0.8rem;">➕ 改填下一位新團員</button>
         </div>
         <form id="surveyForm">
+          <div class="form-group">
+            <label class="form-label" for="voterName">1. 填寫人姓名 <span style="color:#b91c1c">*</span></label>
+            <div class="form-hint" id="voterNameHint">請輸入團員姓名（隨時可直接輸入新名字新增下一位；輸入相同名字則會更新該員紀錄）</div>
+            <input type="text" id="voterName" class="text-input" placeholder="例如：王小明" required />
+            <div id="nameStatusHint" class="name-status-hint">🆕 請輸入團員姓名，送出後會自動清空表單供下一位填寫</div>
+          </div>
+
           <div class="form-group">
             <label class="form-label">2. 偏好的東京出發日期選擇（必填四選一） <span style="color:#b91c1c">*</span></label>
             <div class="form-hint">6/11 為週五（初夏花季、日照最長），8/30 為週一（避開暑期尖峰、氣溫較涼爽）；若選「另外時間」請填寫具體日期區間</div>
@@ -820,27 +891,7 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label">3. 需要「米蘭」再增加一天旅遊嗎？</label>
-            <div class="form-hint">目前米蘭排 D12 晚抵達、D13 全日市區、D14 一早離開（增加一天可排科莫湖或悠閒購物）</div>
-            <div class="radio-stack" data-name="milanExtra">
-              <label class="radio-option"><input type="radio" name="milanExtra" value="不需要，維持目前米蘭 1.5 天即可" required /> 不需要，維持目前米蘭 1.5 天即可</label>
-              <label class="radio-option"><input type="radio" name="milanExtra" value="需要，米蘭再增加 1 天（可排科莫湖／購物）" /> 需要，米蘭再增加 1 天（可排科莫湖／購物）</label>
-              <label class="radio-option"><input type="radio" name="milanExtra" value="都可以，配合多數人決定" /> 都可以，配合多數人決定</label>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">4. 需要在「回程時停留東京一天」嗎？</label>
-            <div class="form-hint">目前 D15 為 07:55 抵羽田 → 12:40 飛松山（轉機 4h45m 不入境）</div>
-            <div class="radio-stack" data-name="tokyoExtra">
-              <label class="radio-option"><input type="radio" name="tokyoExtra" value="不需要，直接轉機回台北即可" required /> 不需要，直接轉機回台北即可</label>
-              <label class="radio-option"><input type="radio" name="tokyoExtra" value="需要，回程入境東京多停 1 天採買美食" /> 需要，回程入境東京多停 1 天採買美食</label>
-              <label class="radio-option"><input type="radio" name="tokyoExtra" value="都可以，視機票改票與住宿費用而定" /> 都可以，視機票改票與住宿費用而定</label>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">5. 整體出發／回程時間是否還需其他微調？</label>
+            <label class="form-label">5. 整體出發／回程天數結構需要異動嗎？</label>
             <div class="form-hint">原則上東京出發與米蘭回程皆避開星期六／日</div>
             <div class="radio-stack" data-name="dateChange">
               <label class="radio-option"><input type="radio" name="dateChange" value="維持原訂不用異動" required /> 維持原訂不用異動</label>
@@ -1548,7 +1599,7 @@
       },
       {
         key: "dateChange",
-        title: "4. 整體出發／回程時間是否還需其他微調？",
+        title: "4. 整體出發／回程天數結構需要異動嗎？",
         options: [
           "維持原訂不用異動",
           "需要微調日期（請於下方說明偏好區間）",
@@ -1677,6 +1728,35 @@
       var total = surveyResponses.length;
       document.getElementById("surveyCountTab").textContent = total;
       document.getElementById("totalVoters").textContent = total;
+      var formFilledEl = document.getElementById("formFilledCount");
+      if (formFilledEl) formFilledEl.textContent = total;
+
+      // 渲染表單上方的已填團員快速點選列
+      var quickPillsEl = document.getElementById("quickMemberPills");
+      if (quickPillsEl) {
+        quickPillsEl.innerHTML = "";
+        if (total === 0) {
+          quickPillsEl.innerHTML = '<span style="font-size:0.78rem; color:var(--muted);">尚無已填名單，請直接在下方輸入第一位團員姓名</span>';
+        } else {
+          var prefixLabel = document.createElement("span");
+          prefixLabel.style.fontSize = "0.78rem";
+          prefixLabel.style.color = "var(--muted)";
+          prefixLabel.textContent = "點選載入修改：";
+          quickPillsEl.appendChild(prefixLabel);
+
+          surveyResponses.forEach(function (r) {
+            var qBtn = document.createElement("button");
+            qBtn.type = "button";
+            var isCurrent = editingMemberName && normalizeOptionText(editingMemberName) === normalizeOptionText(r.name);
+            qBtn.className = "member-quick-btn" + (isCurrent ? " active" : "");
+            qBtn.textContent = "✏️ " + r.name;
+            qBtn.addEventListener("click", function () {
+              loadResponseToForm(r);
+            });
+            quickPillsEl.appendChild(qBtn);
+          });
+        }
+      }
 
       var banner = document.getElementById("surveySummaryBanner");
       if (total === 0) {
@@ -1763,37 +1843,76 @@
 
         listContainer.appendChild(card);
       });
+      updateNameStatusHint();
+    }
+
+    function updateNameStatusHint() {
+      var nameInput = document.getElementById("voterName");
+      var hintEl = document.getElementById("nameStatusHint");
+      var submitBtn = document.getElementById("submitSurveyBtn");
+      var headingEl = document.getElementById("surveyFormHeading");
+      if (!nameInput || !hintEl) return;
+
+      var val = nameInput.value.trim();
+      if (!val) {
+        editingMemberName = null;
+        hintEl.className = "name-status-hint";
+        hintEl.textContent = "🆕 請輸入團員姓名，送出後會自動清空表單供下一位填寫";
+        headingEl.textContent = "✍️ 新增團員意見（支援 6 人接力填寫）";
+        document.getElementById("editModeBanner").classList.remove("active");
+        if (submitBtn && !submitBtn.disabled) {
+          submitBtn.textContent = "☁️ 送出並同步至雲端";
+        }
+        return;
+      }
+
+      var matched = surveyResponses.find(function (r) {
+        return normalizeOptionText(r.name) === normalizeOptionText(val);
+      });
+
+      if (matched) {
+        editingMemberName = matched.name;
+        hintEl.className = "name-status-hint is-update";
+        hintEl.textContent = "✏️ 名單中已有【" + matched.name + "】，送出後將覆蓋更新其原本紀錄（若要新增其他人請改輸入不同姓名）";
+        headingEl.textContent = "✏️ 更新【" + matched.name + "】的意見";
+        document.getElementById("editModeText").innerHTML = "✏️ 正在編輯<strong>【" + escapeHtml(matched.name) + "】</strong>的回覆（可直接修改姓名欄位以新增其他人）";
+        document.getElementById("editModeBanner").classList.add("active");
+        if (submitBtn && !submitBtn.disabled) {
+          submitBtn.textContent = "💾 儲存並更新【" + matched.name + "】的意見";
+        }
+      } else {
+        editingMemberName = null;
+        hintEl.className = "name-status-hint";
+        hintEl.textContent = "🆕 將新增【" + val + "】的意見（目前第 " + (surveyResponses.length + 1) + " 位團員）";
+        headingEl.textContent = "✍️ 新增【" + val + "】的意見";
+        document.getElementById("editModeBanner").classList.remove("active");
+        if (submitBtn && !submitBtn.disabled) {
+          submitBtn.textContent = "☁️ 送出【" + val + "】的意見並同步";
+        }
+      }
     }
 
     function enterEditMode(name) {
       editingMemberName = name;
       var nameInput = document.getElementById("voterName");
       nameInput.value = name;
-      nameInput.setAttribute("readonly", "readonly");
-
-      document.getElementById("surveyFormHeading").textContent = "✏️ 修改【" + name + "】的意見";
-      document.getElementById("editModeText").innerHTML = "✏️ 正在修改<strong>【" + escapeHtml(name) + "】</strong>的回覆（送出後將直接覆蓋原紀錄）";
-      document.getElementById("editModeBanner").classList.add("active");
-      document.getElementById("voterNameHint").textContent = "修改模式下已鎖定姓名以確保覆蓋原紀錄；若要改填他人請點上方「取消修改」";
-      document.getElementById("submitSurveyBtn").textContent = "💾 儲存並更新【" + name + "】的意見";
+      updateNameStatusHint();
       renderSurveyStats();
     }
 
     function exitEditMode(clearFields) {
       editingMemberName = null;
-      var nameInput = document.getElementById("voterName");
-      nameInput.removeAttribute("readonly");
       if (clearFields) {
         document.getElementById("surveyForm").reset();
+        document.getElementById("voterName").value = "";
+        document.getElementById("voterNote").value = "";
+        document.getElementById("customDateInput").value = "";
         document.querySelectorAll(".radio-option").forEach(function (opt) {
           opt.classList.remove("selected");
         });
         toggleCustomDateInput(false);
       }
-      document.getElementById("surveyFormHeading").textContent = "✍️ 填寫／更新個人意見";
-      document.getElementById("editModeBanner").classList.remove("active");
-      document.getElementById("voterNameHint").textContent = "若要修改已送出的意見，可直接點擊右側（手機版在下方）的個人卡片載入";
-      document.getElementById("submitSurveyBtn").textContent = "☁️ 送出並同步至雲端";
+      updateNameStatusHint();
       renderSurveyStats();
     }
 
@@ -1961,14 +2080,8 @@
         .then(function (res) { return res.json(); })
         .then(function (result) {
           if (result && result.status === "success") {
-            showToast(wasEditing ? "✅ 已成功更新【" + name + "】的雲端意見！" : "✅ " + name + " 的意見已成功寫入雲端！");
-            if (wasEditing) {
-              exitEditMode(true);
-            } else {
-              document.getElementById("surveyForm").reset();
-              document.querySelectorAll(".radio-option").forEach(function (opt) { opt.classList.remove("selected"); });
-              toggleCustomDateInput(false);
-            }
+            showToast(wasEditing ? "✅ 已成功更新【" + name + "】的雲端意見！表單已清空可填下一位" : "✅ 已儲存【" + name + "】的意見！表單已清空可填下一位");
+            exitEditMode(true);
             fetchCloudResponses(false);
           } else {
             throw new Error((result && result.message) || "寫入失敗");
@@ -1981,13 +2094,24 @@
         })
         .finally(function () {
           btn.disabled = false;
-          btn.textContent = editingMemberName ? ("💾 儲存並更新【" + editingMemberName + "】的意見") : "☁️ 送出並同步至雲端";
+          updateNameStatusHint();
         });
+    });
+
+    document.getElementById("voterName").addEventListener("input", function () {
+      updateNameStatusHint();
+    });
+
+    document.getElementById("btnNewMemberReset").addEventListener("click", function () {
+      exitEditMode(true);
+      document.getElementById("voterName").focus();
+      showToast("➕ 已清空表單，請輸入下一位團員姓名");
     });
 
     document.getElementById("btnCancelEdit").addEventListener("click", function () {
       exitEditMode(true);
-      showToast("已取消修改模式，可填寫新團員意見");
+      document.getElementById("voterName").focus();
+      showToast("➕ 已切換為新增團員模式，請輸入新姓名");
     });
 
     document.getElementById("btnRefreshCloud").addEventListener("click", function () {
